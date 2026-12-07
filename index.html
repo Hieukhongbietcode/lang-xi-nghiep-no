@@ -2083,6 +2083,44 @@
             #view-day-discuss .ring-board, #view-day-defense .ring-board { max-width:none; }
         }
 </style>
+    <style id="unslop-fixes">
+        /* unslop-anything (2026-12-07): sửa lỗi truy cập, không đổi nhận diện */
+        /* nút Chat nổi không che thanh biểu quyết trên điện thoại */
+        @media (max-width: 899px) { body.gm-docked #view-day-execute .exec-bar { padding-left: 80px !important; grid-template-columns: auto minmax(0, 1fr) !important; gap: 8px !important; }
+            body.gm-docked #view-day-execute .exec-bar .eb-sleep { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+            body.gm-docked #view-day-execute .eb-exec span { white-space: normal; line-height: 1.15; text-align: left; } }
+        /* ô nhập: thấy rõ khi đang gõ, chữ 16px */
+        #gc-in, .np-search input, .hp-input { font-size: 16px !important; }
+        #gc-in:focus-visible, .hp-input:focus-visible { border-color: #5E5CE6 !important; box-shadow: 0 0 0 3px rgba(94,92,230,.35); }
+        .np-search:focus-within, #office-members-grid > .office-new-edit:focus-within { box-shadow: 0 0 0 2px #5E5CE6; border-radius: 12px; }
+        [role="button"]:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+        /* online / mất kết nối: khác cả hình dạng, không chỉ màu */
+        .ol-dot:not(.on) { background: transparent !important; box-shadow: inset 0 0 0 2px #94A3B8; }
+        .od-dot:not(.on) { background: #0b1120 !important; box-shadow: inset 0 0 0 2px #94A3B8; }
+        /* chữ phụ đọc được (>= 4.5:1) */
+        .home-seat.empty .hs-empty { color: #94A3B8 !important; }
+        .gc-t { color: #8A93AD !important; font-size: 12px !important; }
+        .vt-empty, .vt-hint { color: #94A3B8 !important; }
+        .deal-status { font-size: 12px !important; }
+        .od-card:not(.viewed) .deal-status, .deal-card:not(.viewed) .deal-status { color: #94A3B8 !important; }
+        /* 4 nút ở thanh bộ bài: chữ xuống dòng thay vì bị cắt */
+        .deck-row.c4 .deck-tool { white-space: normal !important; line-height: 1.15; text-align: center; text-overflow: clip; }
+        .ol-share:not(.ghost) { background: #15803d !important; }
+        .deal-mode-toggle button.active { background: #5E5CE6 !important; }
+        .deal-progress { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+        .gc-peer small { color: #CBD5E1 !important; font-size: 11px !important; }
+        .ring-center .rc-ico-only { font-size: 26px; opacity: .85; }
+        #view-night .night-act.dup-q { display: none !important; }
+        /* cỡ chữ Lớn / Rất lớn dùng zoom cả trang -> chiều cao theo vh chia lại, hộp thoại không tràn khỏi màn hình */
+        .max-h-\[85vh\] { max-height: calc(85vh / var(--tz, 1)) !important; }
+        .max-h-\[92vh\] { max-height: calc(92vh / var(--tz, 1)) !important; }
+        .pm-card { max-height: calc(88vh / var(--tz, 1)) !important; }
+        .dv-card { max-height: calc(80vh / var(--tz, 1)) !important; }
+        .cr-card { max-height: calc(92dvh / var(--tz, 1)) !important; }
+        .dsv-list { max-height: calc(50dvh / var(--tz, 1)) !important; }
+        .ui-msg { max-height: calc(40dvh / var(--tz, 1)) !important; }
+        .cbx-pop { max-height: min(calc(60vh / var(--tz, 1)), 420px) !important; }
+    </style>
 </head>
 <body>
 
@@ -2144,7 +2182,7 @@
                     <div id="home-ring-wrap">
                         <div id="home-ring" class="home-ring"></div>
                         <div class="flex gap-2 justify-center mt-3">
-                            <button type="button" class="seat-tool" onclick="homeAutoFill()"><i class="fa-solid fa-wand-magic-sparkles"></i> Tự điền chỗ trống</button>
+                            <button type="button" class="seat-tool" onclick="homeAutoFill()"><i class="fa-solid fa-wand-magic"></i> Tự điền chỗ trống</button>
                             <button type="button" class="seat-tool" id="home-swap-btn" onclick="toggleHomeSwap()"><i class="fa-solid fa-right-left"></i> Đổi chỗ</button>
                             <button type="button" class="seat-tool" onclick="homeClearAll()"><i class="fa-solid fa-eraser"></i> Xoá hết</button>
                         </div>
@@ -2161,7 +2199,7 @@
 
                     <!-- Bảng chọn 3 cột phân cách rõ ràng từ trái qua phải, từ trên xuống dưới theo alphabet -->
                     <!-- Tìm tên trong office -->
-                    <div class="np-search mb-2"><i class="fa-solid fa-magnifying-glass"></i><input id="office-search" type="text" placeholder="Tìm tên trong office…" oninput="filterOfficeGrid()"></div>
+                    <div class="np-search mb-2"><i class="fa-solid fa-magnifying-glass"></i><input id="office-search" aria-label="Tìm người chơi" type="text" placeholder="Tìm tên trong office…" oninput="filterOfficeGrid()"></div>
                     <div class="cb-list rounded-2xl border border-gray-700 bg-gray-900/80 p-2 overflow-hidden">
                         <div id="office-members-grid" class="grid grid-cols-3 gap-1.5 max-h-[380px] overflow-y-auto no-scrollbar pr-0.5">
                             <!-- 46 người chơi render bằng JS -->
@@ -2171,7 +2209,7 @@
                     </div>
                 </div>
 
-                <button id="btn-online-home" type="button" class="online-home-btn" onclick="openOnlineLobby()">🌐 Chơi online — tạo phòng</button>
+                <button id="btn-online-home" type="button" class="online-home-btn" onclick="openOnlineLobby()"><i class="fa-solid fa-globe" aria-hidden="true"></i> Chơi online — tạo phòng</button>
                 <button id="btn-count-next" onclick="goToDeckFromHome()" class="w-full py-4 bg-gray-700 text-gray-400 rounded-xl font-bold text-lg transition shadow-lg flex justify-center items-center gap-2 cursor-not-allowed opacity-60">
                     <span id="btn-count-next-text">Vui lòng chọn 16 người</span> <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -2227,7 +2265,7 @@
             <div class="deck-body flex-1 overflow-y-auto no-scrollbar p-4 relative">
                 <div id="deck-balance" class="mb-5"></div>
                 <div id="deal-mode-area" class="mb-4 px-4">
-                    <label class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">Cách chia bài</label>
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 block">Cách chia bài</label>
                     <div class="deal-mode-toggle">
                         <button onclick="setDealMode('app')" class="active" id="deal-mode-app"><i class="fa-solid fa-mobile-screen-button"></i> Chia bài bằng app</button>
                         <button onclick="setDealMode('physical')" id="deal-mode-physical"><i class="fa-solid fa-hand-holding"></i> Chia bài vật lý</button>
@@ -2266,7 +2304,7 @@
                 <button id="btn-deal-start" onclick="dealStartGame()" disabled class="w-full py-4 bg-gray-700 rounded-xl text-white font-bold text-lg opacity-50 transition duration-300">
                     Bắt đầu Đêm 1
                 </button>
-                <button id="btn-deal-redeal" type="button" class="deal-redeal-btn hidden" onclick="onlineRedeal()">🔀 Chia bài lại</button>
+                <button id="btn-deal-redeal" type="button" class="deal-redeal-btn hidden" onclick="onlineRedeal()"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Chia bài lại</button>
             </div>
         </div>
         <div id="deal-reveal" class="hidden"></div>
@@ -2494,7 +2532,7 @@
         <div id="view-end" class="view-container bg-[#0b1120]">
             <div class="glass-header px-4 py-4 border-b border-gray-800 text-center shrink-0 flex justify-between items-center">
                 <button onclick="popHistory()" class="text-gray-500 active:text-white p-2"><i class="fa-solid fa-arrow-left text-xl"></i></button>
-                <h2 id="end-game-title" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">KẾT QUẢ</h2>
+                <h2 id="end-game-title" class="text-2xl font-black text-slate-100">KẾT QUẢ</h2>
                 <div class="w-8"></div>
             </div>
             
@@ -2617,10 +2655,10 @@
                             <div id="admin-sub-life" class="space-y-3">
                                 <select id="admin-player-sel" class="mod-input !py-2.5 text-sm w-full"></select>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <button type="button" onclick="setAdminAction('kill')" id="admin-act-kill" class="py-2.5 rounded-lg text-sm font-bold border border-gray-600 bg-gray-800 text-gray-300 transition">💀 Giết</button>
-                                    <button type="button" onclick="setAdminAction('revive')" id="admin-act-revive" class="py-2.5 rounded-lg text-sm font-bold border border-gray-600 bg-gray-800 text-gray-300 transition">❤️ Cứu sống</button>
+                                    <button type="button" onclick="setAdminAction('kill')" id="admin-act-kill" class="py-2.5 rounded-lg text-sm font-bold border border-gray-600 bg-gray-800 text-gray-300 transition"><i class="fa-solid fa-skull" aria-hidden="true"></i> Giết</button>
+                                    <button type="button" onclick="setAdminAction('revive')" id="admin-act-revive" class="py-2.5 rounded-lg text-sm font-bold border border-gray-600 bg-gray-800 text-gray-300 transition"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Cứu sống</button>
                                 </div>
-                                <input id="admin-note" type="text" maxlength="120" placeholder="Ghi chú lý do (bắt buộc)…" class="mod-input !py-2.5 text-sm w-full" />
+                                <input id="admin-note" aria-label="Ghi chú lý do" type="text" maxlength="120" placeholder="Ghi chú lý do (bắt buộc)…" class="mod-input !py-2.5 text-sm w-full" />
                                 <button type="button" onclick="doAdminAction()" class="w-full py-2.5 bg-red-600 active:bg-red-500 text-white font-bold rounded-lg text-sm transition shadow-lg"><span>Thực hiện</span></button>
                             </div>
 
@@ -2629,14 +2667,14 @@
                                 <select id="admin-role-player-sel" class="mod-input !py-2.5 text-sm w-full"></select>
                                 <label class="text-xs text-gray-400 block -mb-1">Đổi thành vai:</label>
                                 <select id="admin-role-new-sel" class="mod-input !py-2.5 text-sm w-full"></select>
-                                <input id="admin-role-note" type="text" maxlength="120" placeholder="Ghi chú lý do (bắt buộc)…" class="mod-input !py-2.5 text-sm w-full" />
+                                <input id="admin-role-note" aria-label="Ghi chú lý do" type="text" maxlength="120" placeholder="Ghi chú lý do (bắt buộc)…" class="mod-input !py-2.5 text-sm w-full" />
                                 <button type="button" onclick="doAdminChangeRole()" class="w-full py-2.5 bg-violet-600 active:bg-violet-500 text-white font-bold rounded-lg text-sm transition shadow-lg"><span>Đổi vai trò</span></button>
                             </div>
 
                             <!-- Tab: Sửa nhật ký -->
                             <div id="admin-sub-log" class="space-y-3 hidden">
                                 <select id="admin-log-sel" onchange="loadAdminLogEntry()" class="mod-input !py-2.5 text-sm w-full"></select>
-                                <textarea id="admin-log-text" rows="4" placeholder="Nội dung nhật ký…" class="mod-input !py-2.5 text-sm w-full leading-relaxed" style="resize:vertical"></textarea>
+                                <textarea id="admin-log-text" aria-label="Nội dung nhật ký" rows="4" placeholder="Nội dung nhật ký…" class="mod-input !py-2.5 text-sm w-full leading-relaxed" style="resize:vertical"></textarea>
                                 <button type="button" onclick="doAdminEditLog()" class="w-full py-2.5 bg-blue-600 active:bg-blue-500 text-white font-bold rounded-lg text-sm transition shadow-lg"><span>Lưu nhật ký</span></button>
                             </div>
                         </div>
@@ -3042,7 +3080,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
         // Ô "New player": bấm vào để điền tên ngay trong danh sách
         function openNewPlayerTile(tile) {
             let box = document.createElement('div'); box.className = 'office-new-edit';
-            box.innerHTML = '<input type="text" maxlength="24" placeholder="Tên người chơi…"><button type="button" title="Thêm">✓</button>';
+            box.innerHTML = '<input type="text" maxlength="24" placeholder="Tên người chơi…" aria-label="Tên người chơi mới"><button type="button" title="Thêm" aria-label="Thêm người chơi">✓</button>';
             tile.replaceWith(box);
             let inp = box.querySelector('input'), ok = box.querySelector('button');
             let submit = () => { if (!addCustomPlayer(inp.value)) { box.classList.add('err'); inp.focus(); } };
@@ -3101,7 +3139,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                     nextBtn.className = "w-full py-4 bg-indigo-600 active:bg-indigo-500 rounded-xl text-white font-bold text-lg transition shadow-lg flex justify-center items-center gap-2 cursor-pointer opacity-100";
                     if (nextText) nextText.innerText = "Tiếp theo";
                 } else if (count < total) {
-                    nextBtn.className = "w-full py-4 bg-gray-700 text-gray-400 rounded-xl font-bold text-lg transition shadow-lg flex justify-center items-center gap-2 cursor-not-allowed opacity-60";
+                    nextBtn.className = "w-full py-4 bg-slate-800 border border-slate-600 text-amber-300 rounded-xl font-bold text-lg transition shadow-lg flex justify-center items-center gap-2 cursor-not-allowed opacity-100";
                     if (nextText) nextText.innerText = `Chọn thêm ${total - count} người (${count}/${total})`;
                 } else {
                     nextBtn.className = "w-full py-4 bg-amber-900/60 text-amber-300 border border-amber-700 rounded-xl font-bold text-lg transition shadow-lg flex justify-center items-center gap-2 cursor-not-allowed opacity-80";
@@ -3356,7 +3394,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
         function createRoleRow(role, count) {
             return `
                 <div class="deck-role flex items-center justify-between bg-gray-800 p-3 rounded-2xl border border-gray-700 shadow-sm relative z-10" data-role="${role.id}" data-q="${deckNorm(role.name + ' ' + role.id.replace(/_/g, ' '))}" data-r="${role.name.toLowerCase()}">
-                    <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="openRoleInfo('${role.id}')">
+                    <div class="flex items-center gap-3 cursor-pointer flex-1" role="button" tabindex="0" aria-label="Xem thông tin ${role.name}" onclick="openRoleInfo('${role.id}')">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center ${role.bg} ${role.text} text-xl shrink-0">
                             <i class="fa-solid ${role.icon}"></i>
                         </div>
@@ -3409,7 +3447,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 let t = x.kind === 'add'
                     ? `Thêm <b>${x.b.name}</b> <span class="sg-pts">${ptsLabel(rolePts(x.b.id))}</span>`
                     : `Đổi 1 <b>${x.a.name}</b> → <b>${x.b.name}</b> <span class="sg-pts">${ptsLabel(rolePts(x.b.id) - rolePts(x.a.id))}</span>`;
-                return `<button type="button" class="deck-sg" onclick="applyDeckSuggestion('${x.kind}', '${x.a ? x.a.id : ''}', '${x.b.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i><span>${t}</span><span class="sg-after">→ ${ptsLabel(x.after)}</span></button>`;
+                return `<button type="button" class="deck-sg" onclick="applyDeckSuggestion('${x.kind}', '${x.a ? x.a.id : ''}', '${x.b.id}')"><i class="fa-solid fa-wand-magic"></i><span>${t}</span><span class="sg-after">→ ${ptsLabel(x.after)}</span></button>`;
             }).join('');
             return `<div class="deck-score">
                 <div class="ds-row"><span class="ds-label">Điểm cân bằng</span><span class="ds-val ${col}">${ptsLabel(S)}</span><span class="ds-verdict ${col}">${verdict}</span></div>
@@ -4137,7 +4175,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 iconMap[ic] = uri ? await svgToPng(uri, 44) : null;
             }
             let iconHTML = (ic, color) => iconMap[ic]
-                ? `<img src="${iconMap[ic]}" style="width:17px;height:17px;object-fit:contain;display:inline-block;vertical-align:middle">`
+                ? `<img src="${iconMap[ic]}" alt="" style="width:17px;height:17px;object-fit:contain;display:inline-block;vertical-align:middle">`
                 : `<i class="fa-solid ${ic} ${color}" style="font-size:15px;vertical-align:middle"></i>`;
 
             let rowHTML = (p) => {
@@ -4700,7 +4738,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 let gl = (state.ghostLetters || []);
                 container.innerHTML += `<div class="h-px bg-gray-700 my-5"></div><div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-600 text-center relative z-10"><div class="text-5xl mb-2">👻✍️</div>
                     <div class="text-white font-extrabold text-xl mb-1">Con Ma viết 1 chữ cái</div>
-                    <input type="text" maxlength="1" class="act-ghost-letter mt-4 w-20 h-16 text-center text-3xl font-black bg-slate-900 border-2 border-indigo-500 rounded-xl text-white uppercase" placeholder="?" value="${gl[0] || ''}" oninput="this.value=this.value.toUpperCase().slice(0,1); saveGhostLetter()">
+                    <input type="text" maxlength="1" aria-label="Chữ cái Con Ma gửi" class="act-ghost-letter mt-4 w-20 h-16 text-center text-3xl font-black bg-slate-900 border-2 border-indigo-500 rounded-xl text-white uppercase" placeholder="?" value="${gl[0] || ''}" oninput="this.value=this.value.toUpperCase().slice(0,1); saveGhostLetter()">
                     </div>`;
             } else if (step.type === 'sorcerer_n1') {
                 let names = (state.n1TempData.wolf_sorcerer || []).filter(Boolean);
@@ -5243,7 +5281,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 html = `<div class="p-5 rounded-2xl bg-slate-800/70 border border-slate-600 text-center relative z-10"><div class="text-5xl mb-2">👻✍️</div>
                         <div class="text-white font-extrabold text-xl mb-1">Con Ma viết thêm 1 chữ cái</div><div class="text-sm text-slate-300">Gọi Con Ma dậy (dù đã chết) để viết 1 chữ cái gợi ý cho làng.</div>
                         ${prev}
-                        <input type="text" maxlength="1" class="act-ghost-letter mt-4 w-20 h-16 text-center text-3xl font-black bg-slate-900 border-2 border-indigo-500 rounded-xl text-white uppercase" placeholder="?" value="${gl.length >= state.dayCount ? (gl[state.dayCount - 1] || '') : ''}" oninput="this.value=this.value.toUpperCase().slice(0,1); saveGhostLetter()">
+                        <input type="text" maxlength="1" aria-label="Chữ cái Con Ma gửi" class="act-ghost-letter mt-4 w-20 h-16 text-center text-3xl font-black bg-slate-900 border-2 border-indigo-500 rounded-xl text-white uppercase" placeholder="?" value="${gl.length >= state.dayCount ? (gl[state.dayCount - 1] || '') : ''}" oninput="this.value=this.value.toUpperCase().slice(0,1); saveGhostLetter()">
                         </div>`;
             } else return false;
             container.innerHTML += div + html;
@@ -7124,6 +7162,14 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             "Will": ''
         };
         // ---------- Avatar: ảnh thật nếu có, không thì chữ cái đầu (màu cố định theo tên) ----------
+        function vbAliveTxt() { let P = state.players || []; return P.length ? ` · ${P.filter(p => p.isAlive).length} còn sống` : ''; }
+        // Chữ viết tắt trên avatar: trắng hay tối tuỳ màu nền (vàng/xanh nhạt + chữ trắng chỉ ~2:1)
+        function avInk(h) {
+            const f = (n, k = (n + h / 30) % 12, a = .55 * Math.min(.4, .6)) => .4 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+            const L = c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4);
+            const Y = .2126 * L(f(0)) + .7152 * L(f(8)) + .0722 * L(f(4));
+            return 1.05 / (Y + .05) >= (Y + .05) / .05 ? '#fff' : '#000';
+        }
         function avatarHtml(name, size) {
             let n = String(name || '?').trim();
             let sz0 = size || 32;
@@ -7132,7 +7178,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             let ini = parts.length > 1 ? (Array.from(parts[0])[0] + Array.from(parts[parts.length - 1])[0]) : Array.from(n).slice(0, 2).join('');
             let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 360;
             let sz = size || 32;
-            return `<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * 0.4)}px;background:linear-gradient(135deg,hsl(${h},55%,48%),hsl(${(h + 40) % 360},60%,32%))">${escapeHtml(ini)}</span>`;
+            return `<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz * 0.4)}px;background:linear-gradient(135deg,hsl(${h},55%,48%),hsl(${(h + 40) % 360},60%,32%));color:${avInk(h)}">${escapeHtml(ini)}</span>`;
         }
 
         // Logo Làng Xí Nghiệp Nợ (bản nhỏ, cắt từ logo trang đầu)
@@ -7231,7 +7277,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             let once = sel.matches('.act-explorer-sel, .act-huntress-sel, .act-poison-sel, .act-heal-sel, .act-pi-target');
             let noneChip = isNone ? `<button type="button" class="np-chip np-none${once ? ' np-once' : ''}${sel.value === '' ? ' sel' : ''}" data-v="">${once ? '🛡️ ' : ''}${escapeHtml(phText)}</button>` : '';
             let hint = (!isNone && phText) ? `<div class="np-hint"><span>${escapeHtml(phText)}</span></div>` : '';
-            let search = real.length > 10 ? `<div class="np-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Tìm tên…" value="${escapeHtml(wrap._q || '')}"></div>` : '';
+            let search = real.length > 10 ? `<div class="np-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" aria-label="Tìm tên" placeholder="Tìm tên…" value="${escapeHtml(wrap._q || '')}"></div>` : '';
             let visible = real.filter(o => !q || (npParse(o.text).name + ' ' + npParse(o.text).sub).toLowerCase().includes(q)).length;
             let hadFocus = document.activeElement && wrap.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
             let drops = wrap.classList.contains('np-blood') ? '<span class="blood-drop"></span><span class="blood-drop d2"></span>'
@@ -7263,7 +7309,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                     ${avatarHtml(p.name, 28)}<span class="np-txt"><span class="np-name">${escapeHtml(p.name)}</span>${sub ? `<span class="np-sub">${escapeHtml(sub)}</span>` : ''}</span>${on ? '<span class="np-x" title="Bỏ chọn">×</span>' : ''}</button>`;
             }).join('');
             let hadFocus = document.activeElement && wrap.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
-            let search = list.length > 10 ? `<div class="np-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Tìm tên…" value="${escapeHtml(box._q || '')}"></div>` : '';
+            let search = list.length > 10 ? `<div class="np-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="text" aria-label="Tìm tên" placeholder="Tìm tên…" value="${escapeHtml(box._q || '')}"></div>` : '';
             let banner = wrap.dataset.fxlabel ? `<div class="fx-banner">${wrap.dataset.fxlabel}</div>` : '';
             let drops = wrap.classList.contains('np-blood') ? '<span class="blood-drop"></span><span class="blood-drop d2"></span>' : '';
             wrap.innerHTML = drops + banner + search + `<div class="np-grid">${chips}</div>`;
@@ -7431,7 +7477,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 }).join('');
                 let arrows = SF ? ringArrowsSvg(SF, o, n, R, k) : '';
                 let mode = SF && SF.active ? (SF.active.isName ? '#8b5cf6' : (ARROW_STYLE[SF.active.theme] || ['#a5b4fc'])[0]) : '';
-                return `<div class="vb vb-ring-mode${seatNamesOn() ? ' show-names' : ''}"><div class="vb-head"><span class="vb-title"><img class="vb-logo" src="${SOI_LOGO_SMALL}" alt="">Làng Xí Nghiệp Nợ</span>${tools}</div>
+                return `<div class="vb vb-ring-mode${seatNamesOn() ? ' show-names' : ''}"><div class="vb-head"><span class="vb-title"><img class="vb-logo" src="${SOI_LOGO_SMALL}" alt="">Vòng làng${vbAliveTxt()}</span>${tools}</div>
                     <div class="ring-board${zig ? ' zig' : ''}${mode ? ' has-mode' : ''}" style="--k:${k.toFixed(4)}${mode ? ';--mc:' + mode : ''}"><div class="ring-table"></div>${arrows}
                         <div class="ring-center"><div class="vb-tip ring-tip hidden"></div><div class="ring-default">${ringCenterHtml(alive, list.length, SF)}</div></div>
                         ${seats}</div>${showMarks ? boardLegendHtml(usedMarks) : ''}</div>`;
@@ -7442,7 +7488,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                     : `<div class="vb-card${called.has(p.name) ? ' called called-' + ((ROLES_DB.find(r => r.id === p.roleId) || {}).faction || 'villager') : ''}">${avatarHtml(p.name, 40)}<div class="vb-name">${escapeHtml(p.name)}</div></div>`)
                 : `<button type="button" class="vb-card dead" data-pid="${escapeHtml(p.id)}" onclick="showBoardTip(this)">${avatarHtml(p.name, 40)}<span class="vb-dead-when">${deathWhen(p.deathInfo)}</span><div class="vb-name">${escapeHtml(p.name)}</div></button>`
             ).join('');
-            return `<div class="vb"><div class="vb-head"><span class="vb-title"><img class="vb-logo" src="${SOI_LOGO_SMALL}" alt="">Làng Xí Nghiệp Nợ</span><span class="flex items-center gap-2"><span class="vb-count">${alive} sống · ${list.length - alive} chết</span>${tools}</span></div>
+            return `<div class="vb"><div class="vb-head"><span class="vb-title"><img class="vb-logo" src="${SOI_LOGO_SMALL}" alt="">Vòng làng</span><span class="flex items-center gap-2"><span class="vb-count">${alive} sống · ${list.length - alive} chết</span>${tools}</span></div>
                 <div class="vb-tip hidden"></div><div class="vb-grid">${cards}</div>${boardLegendHtml(usedMarks)}</div>`;
         }
         function renderVillageBoards() {
@@ -7649,7 +7695,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 if (nt && !pending) {
                     let disp = document.getElementById('night-timer-display'), btn = document.getElementById('night-timer-btn');
                     let lab = ((nt.querySelector('span') || {}).textContent || 'Thời gian').replace(/\s*\(.*?\)\s*/g, '').trim();
-                    return `${m ? `<div class="rc-v ${m.text}" style="font-size:13px">${m.name}</div>` : ''}<div class="rc-k rc-one">${escapeHtml(lab)}</div>
+                    return `<div class="rc-k rc-one">${escapeHtml(lab)}</div>
                         <div class="rc-time rc-ntime">${disp ? disp.textContent : '30s'}</div>
                         <div class="rc-tb"><button type="button" class="rc-play rc-nplay" onclick="toggleNightTimer(); syncRingTimer()">${btn ? btn.innerHTML : '<i class="fa-solid fa-play"></i>'}</button></div>`;
                 }
@@ -7662,10 +7708,10 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                         prompt = `Ai là ${r ? r.name : (m ? m.name : '')}?${a.type === 'multi' ? ` (${a.n} người)` : ''}`;
                     } else prompt = `${m ? m.name + ': ' : ''}${a.label}`;
                 }
-                return `<div class="rc-ico"><i class="fa-solid fa-moon"></i></div><div class="rc-k">Đêm ${state.dayCount}</div>${m ? `<div class="rc-v ${m.text}">${m.name}</div>` : ''}`
-                    + (prompt ? `<div class="rc-prompt">${SF.active.isName ? '<i class="fa-solid fa-id-badge"></i>' : '<i class="fa-solid fa-crosshairs"></i>'} ${escapeHtml(prompt)}</div>` : `<div class="rc-s">${alive} sống · ${total - alive} chết</div>`);
+                return `<div class="rc-ico rc-ico-only"><i class="fa-solid fa-moon"></i></div>`   // tên vai, số đêm, còn sống đã có ở tiêu đề — không lặp
+                    + (prompt ? `<div class="rc-prompt">${SF.active.isName ? '<i class="fa-solid fa-id-badge"></i>' : '<i class="fa-solid fa-crosshairs"></i>'} ${escapeHtml(prompt)}</div>` : '');
             }
-            return `<div class="rc-ico"><i class="fa-solid fa-sun"></i></div><div class="rc-k">${v === 'view-night-result' ? 'Trời sáng' : 'Ngày ' + state.dayCount}</div><div class="rc-s">${alive} sống · ${total - alive} chết</div>`;
+            return `<div class="rc-ico"><i class="fa-solid fa-sun"></i></div><div class="rc-k">${v === 'view-night-result' ? 'Trời sáng' : 'Ngày ' + state.dayCount}</div>`;
         }
         function syncRingTimer() {
             document.querySelectorAll('.rc-time[data-t]').forEach(el => {
@@ -7768,7 +7814,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             let pk = document.getElementById('home-picker'); if (!pk) return;
             let cur = (state.homeSeats || [])[i] || '';
             pk.innerHTML = `<div class="hp-head"><b>Ghế ${i + 1}</b>${cur ? `<span class="text-gray-400"> · ${escapeHtml(cur)}</span>` : ''}<button type="button" class="hp-x" onclick="closeHomePicker()">×</button></div>
-                <input type="text" class="hp-input" placeholder="Gõ tên…" autocomplete="off">
+                <input type="text" class="hp-input" aria-label="Gõ tên người chơi" placeholder="Gõ tên…" autocomplete="off">
                 <div class="hp-list"></div>${cur ? `<button type="button" class="hp-clear" onclick="homeSetSeat(${i}, '')"><i class="fa-solid fa-eraser mr-1"></i> Bỏ trống ghế này</button>` : ''}`;
             pk.classList.remove('hidden');
             let inp = pk.querySelector('.hp-input'), list = pk.querySelector('.hp-list');
@@ -9154,7 +9200,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             let b = document.getElementById('btn-online-home'); if (!b) return;
             b.innerHTML = onlineActive()
                 ? `<span class="olh-dot${window._onlineNet === 'on' ? ' on' : ''}"></span> Phòng online <b>${state.online.code}</b> · ${(state.online.players || []).length} người — mở sảnh chờ`
-                : '🌐 Chơi online — tạo phòng';
+                : '<i class="fa-solid fa-globe" aria-hidden="true"></i> Chơi online — tạo phòng';
         }
         function renderOnlineLobby() {
             renderOnlineHomeBtn();
@@ -9174,7 +9220,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 <div class="ol-link"><span>${escapeHtml(link)}</span><button type="button" onclick="onlineCopyLink()"><i class="fa-solid fa-copy"></i> Chép link</button></div>
                 <div class="ol-status${locked ? ' locked' : ''}">${locked ? '🔒 Phòng đã khoá — người mới không vào được' : 'Người chơi mở link hoặc nhập mã phòng để vào'}</div>
                 <div class="ol-list-head"><span>Người chơi</span><span>${ps.length} người · ${ps.filter(p => p.online).length} đang trực tuyến</span></div>
-                <div class="ol-list">${ps.length ? ps.map(p => `<div class="ol-p">${avatarHtml(p.name, 32)}<span class="ol-pn">${escapeHtml(p.name)}</span><span class="ol-dot${p.online ? ' on' : ''}"></span>${locked ? '' : `<button type="button" class="ol-kick" title="Mời ra" onclick="onlineKick('${p.id}')"><i class="fa-solid fa-xmark"></i></button>`}</div>`).join('') : '<div class="ol-empty">Chưa có ai vào phòng</div>'}</div>`;
+                <div class="ol-list">${ps.length ? ps.map(p => `<div class="ol-p">${avatarHtml(p.name, 32)}<span class="ol-pn">${escapeHtml(p.name)}</span><span class="ol-dot${p.online ? ' on' : ''}" role="img" aria-label="${p.online ? 'Đang trực tuyến' : 'Mất kết nối'}" title="${p.online ? 'Đang trực tuyến' : 'Mất kết nối'}"></span>${locked ? '' : `<button type="button" class="ol-kick" title="Mời ra" aria-label="Mời ${escapeHtml(p.name)} ra khỏi phòng" onclick="onlineKick('${p.id}')"><i class="fa-solid fa-xmark"></i></button>`}</div>`).join('') : '<div class="ol-empty">Chưa có ai vào phòng</div>'}</div>`;
             let enough = ps.length >= 5;
             document.getElementById('online-foot').innerHTML = locked
                 ? (state.online.deal && !state.online.deal.started
@@ -9313,7 +9359,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             grid.innerHTML = names.map(n => {
                 let id = onlineIdOf(n), on = !!(live && (live.players.find(x => x.id === id) || {}).online), v = viewed[n] > 0;
                 return `<div class="deal-card od-card${v ? ' viewed' : ''}" data-name="${escapeHtml(n)}" onclick="dealShowRole(this.dataset.name)">
-                    <div class="deal-av">${avatarHtml(n, 56)}<span class="od-dot${on ? ' on' : ''}"></span></div>
+                    <div class="deal-av">${avatarHtml(n, 56)}<span class="od-dot${on ? ' on' : ''}" role="img" aria-label="${on ? 'Đang trực tuyến' : 'Mất kết nối'}" title="${on ? 'Đang trực tuyến' : 'Mất kết nối'}"></span></div>
                     <div class="deal-name">${escapeHtml(n)}</div>
                     <div class="deal-status">${v ? '✅ Đã xem' : (on ? 'Chưa xem' : '📶 Mất kết nối')}</div></div>`;
             }).join('');
@@ -9465,7 +9511,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 <div class="gc-feed" id="gc-feed"></div>
                 <div class="gc-compose">
                     <div class="gc-to"><select id="gc-ch" onchange="gmChatChannelChanged()"></select><select id="gc-dm" class="hidden"></select></div>
-                    <div class="gc-row"><input id="gc-in" maxlength="300" placeholder="Nhắn với tư cách Quản trò…" autocomplete="off"><button type="button" id="gc-send" onclick="gmChatSend()"><i class="fa-solid fa-paper-plane"></i></button></div>
+                    <div class="gc-row"><input id="gc-in" aria-label="Tin nhắn" maxlength="300" placeholder="Nhắn với tư cách Quản trò…" autocomplete="off"><button type="button" id="gc-send" onclick="gmChatSend()"><i class="fa-solid fa-paper-plane"></i></button></div>
                 </div>`;
             document.body.appendChild(d);
             document.getElementById('gc-in').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gmChatSend(); } });
@@ -9498,7 +9544,7 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
             renderGmChatStatus();
             let f = window._gmChatFilter, list = window._gmChat;
             let cnt = c => list.filter(m => m.ch === c).length;
-            document.getElementById('gc-filters').innerHTML = [['all', 'Tất cả', list.length], ...Object.keys(CH_INFO).map(c => [c, CH_INFO[c].ic + ' ' + CH_INFO[c].name, cnt(c)])]
+            document.getElementById('gc-filters').innerHTML = [['all', 'Tất cả', list.length], ...Object.keys(CH_INFO).map(c => [c, `<i class="fa-solid fa-${({ public: 'comments', wolves: 'paw', couple: 'heart', dead: 'ghost', dm: 'envelope' })[c] || 'comment'}" aria-hidden="true"></i> ` + CH_INFO[c].name, cnt(c)])]
                 .map(([k, t, c]) => `<button type="button" class="gc-f${f === k ? ' on' : ''}" onclick="window._gmChatFilter='${k}';renderGmChat()">${t}${c ? ` <span>${c}</span>` : ''}</button>`).join('');
             let feed = document.getElementById('gc-feed'), atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
             let shown = list.filter(m => f === 'all' || m.ch === f).slice(-300);
@@ -9813,8 +9859,8 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
         function ensureGmTools() {
             let d = document.getElementById('gm-chat'); if (!d || document.getElementById('gc-tools')) return;
             let tools = document.createElement('div'); tools.id = 'gc-tools'; tools.className = 'gc-tools';
-            tools.innerHTML = `<label class="gc-slow">🐢 Chế độ chậm <select id="gc-slow" onchange="gmSend({t:'slow',sec:+this.value})"><option value="0">Tắt</option><option value="5">5 giây</option><option value="10">10 giây</option><option value="20">20 giây</option></select></label>
-                <button type="button" class="gc-pinbtn" onclick="gmPinFromInput()">📌 Ghim chữ đang gõ</button>`;
+            tools.innerHTML = `<label class="gc-slow"><i class="fa-solid fa-gauge-simple" aria-hidden="true"></i> Chế độ chậm <select id="gc-slow" onchange="gmSend({t:'slow',sec:+this.value})"><option value="0">Tắt</option><option value="5">5 giây</option><option value="10">10 giây</option><option value="20">20 giây</option></select></label>
+                <button type="button" class="gc-pinbtn" onclick="gmPinFromInput()"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i> Ghim chữ đang gõ</button>`;
             d.insertBefore(tools, document.getElementById('gc-filters'));
             let pin = document.createElement('div'); pin.id = 'gc-pin'; pin.className = 'gc-pin hidden'; d.insertBefore(pin, document.getElementById('gc-filters'));
             let ty = document.createElement('div'); ty.id = 'gc-typing'; ty.className = 'gc-typing'; d.insertBefore(ty, d.querySelector('.gc-compose'));
@@ -10014,14 +10060,14 @@ function uiBanner(msg, kind) {   // thông báo trên đầu kiểu Dynamic Isla
                 if (!box) return;
                 let html;
                 if (!onlineVoteOpen()) html = `<div class="vt-head">🗳️ Biểu quyết đề cử <span>${onlineDiscussOver() ? 'Đã hết giờ thảo luận' : 'Mở sau khi thảo luận xong'}</span></div>
-                    <button type="button" class="vt-open" onclick="onlineOpenVote()">🗳️ Mở biểu quyết đề cử</button>`;
+                    <button type="button" class="vt-open" onclick="onlineOpenVote()"><i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Mở biểu quyết đề cử</button>`;
                 else {
                     let map = onlineVotes(), st = statusNow() || { voters: [] }, tally = {};
                     Object.entries(map).forEach(([v, t]) => (tally[t] = tally[t] || []).push(v));
                     let rows = Object.entries(tally).sort((a, b) => b[1].length - a[1].length), max = rows.length ? rows[0][1].length : 0;
                     html = `<div class="vt-head">🗳️ Đề cử lên giàn <span>${Object.keys(map).length}/${st.voters.length} người đã bầu</span></div>` +
                         (rows.length ? rows.map(([t, vs]) => `<div class="vt-row${vs.length === max ? ' top' : ''}">${avatarHtml(t, 26)}<b>${escapeHtml(t)}</b><span class="vt-bar"><i style="width:${Math.round(vs.length / Math.max(1, st.voters.length) * 100)}%"></i></span><span class="vt-n">${vs.length}</span>
-                            <button type="button" class="vt-up" onclick="onlineToDefense(this.dataset.n)" data-n="${escapeHtml(t)}">⬆️ Lên giàn</button><div class="vt-who">${vs.map(escapeHtml).join(', ')}</div></div>`).join('')
+                            <button type="button" class="vt-up" onclick="onlineToDefense(this.dataset.n)" data-n="${escapeHtml(t)}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Lên giàn</button><div class="vt-who">${vs.map(escapeHtml).join(', ')}</div></div>`).join('')
                             : '<div class="vt-empty">Chưa có ai bỏ phiếu</div>');
                 }
                 if (box._h !== html) { box._h = html; box.innerHTML = html; }
@@ -12639,7 +12685,7 @@ var qrcode = function() {
                     let n = c.dataset.name, nb = netBadge(onlineIdOf(n));
                     if (nb) c.querySelector('.deal-status').insertAdjacentHTML('afterend', nb);
                     if (viewed[n] > 0) return;
-                    c.insertAdjacentHTML('beforeend', `<div class="od-act"><button type="button" title="Nhắc" onclick="event.stopPropagation();onlineNudge(this.closest('.od-card').dataset.name)">🔔</button><button type="button" title="Đánh dấu đã xem" onclick="event.stopPropagation();onlineMarkViewed(this.closest('.od-card').dataset.name)">✓</button></div>`);
+                    c.insertAdjacentHTML('beforeend', `<div class="od-act"><button type="button" title="Nhắc" aria-label="Nhắc ${escapeHtml(n)} xem bài" onclick="event.stopPropagation();onlineNudge(this.closest('.od-card').dataset.name)"><i class="fa-solid fa-bell" aria-hidden="true"></i> </button><button type="button" title="Đánh dấu đã xem" aria-label="Đánh dấu ${escapeHtml(n)} đã xem" onclick="event.stopPropagation();onlineMarkViewed(this.closest('.od-card').dataset.name)">✓</button></div>`);
                 });
             };
         })();
@@ -12688,12 +12734,12 @@ var qrcode = function() {
                 let box = document.getElementById('online-body'); if (!box || !onlineActive()) return;
                 let link = box.querySelector('.ol-link');
                 if (link && !box.querySelector('.ol-qr')) link.insertAdjacentHTML('afterend', `<div class="ol-qr"><div class="ol-qr-img" onclick="onlineShowQr()" title="Phóng to">${onlineQrSvg(onlineJoinLink(), 4)}</div>
-                    <div class="ol-qr-side"><div>Quét mã để vào phòng</div><button type="button" class="ol-share" onclick="onlineShare()">📤 Chia sẻ (Zalo, Messenger…)</button><button type="button" class="ol-share ghost" onclick="onlineShowQr()">🔍 Phóng to mã QR</button></div></div>`);
+                    <div class="ol-qr-side"><div>Quét mã để vào phòng</div><button type="button" class="ol-share" onclick="onlineShare()"><i class="fa-solid fa-share-from-square" aria-hidden="true"></i> Chia sẻ (Zalo, Messenger…)</button><button type="button" class="ol-share ghost" onclick="onlineShowQr()"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Phóng to mã QR</button></div></div>`);
                 // mạng của từng người
                 box.querySelectorAll('.ol-p').forEach((row, i) => { let p = (state.online.players || [])[i]; let nb = p && netBadge(p.id); if (nb) row.querySelector('.ol-pn').insertAdjacentHTML('beforeend', nb); });
                 // chỗ ngồi + xáo
                 let ps = state.online.players || [];
-                if (ps.length >= 2) box.insertAdjacentHTML('beforeend', `<div class="ol-seat-h"><span>🪑 Chỗ ngồi (theo chiều kim đồng hồ)</span><button type="button" onclick="onlineShuffleSeats()">🔀 Xáo chỗ ngồi</button></div>
+                if (ps.length >= 2) box.insertAdjacentHTML('beforeend', `<div class="ol-seat-h"><span>🪑 Chỗ ngồi (theo chiều kim đồng hồ)</span><button type="button" onclick="onlineShuffleSeats()"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Xáo chỗ ngồi</button></div>
                     <div class="ol-seats">${onlineSeatOrderNow().map((n, i) => `<span>${i + 1}. ${escapeHtml(n)}</span>`).join('')}</div>`);
                 // khán giả
                 let sp = (window._onlineRoster && window._onlineRoster.spec) || [];
@@ -12789,7 +12835,7 @@ var qrcode = function() {
             renderDeckPresetUI = function () {
                 _p.apply(this, arguments);
                 let c = document.getElementById('deck-preset-area'); if (!c || c.querySelector('.rand-deck')) return;
-                c.insertAdjacentHTML('afterbegin', '<button type="button" class="rand-deck" onclick="onlineRandomDeck()">🎲 Bộ bài ngẫu nhiên</button>');
+                c.insertAdjacentHTML('afterbegin', '<button type="button" class="rand-deck" onclick="onlineRandomDeck()"><i class="fa-solid fa-dice" aria-hidden="true"></i> Bộ bài ngẫu nhiên</button>');
             };
         })();
         // ---------- Lá ❓ màu cam (theo logo) ----------
@@ -12934,7 +12980,7 @@ var qrcode = function() {
             ensureGmTools = function () {
                 _tools.apply(this, arguments);
                 let t = document.getElementById('gc-tools'); if (!t || t.querySelector('.gc-tk')) return;
-                t.insertAdjacentHTML('beforeend', '<button type="button" class="gc-tk" onclick="onlineShowTakeover(true)" title="Chuyển quyền quản trò sang máy khác">📲 Chuyển quyền</button>');
+                t.insertAdjacentHTML('beforeend', '<button type="button" class="gc-tk" onclick="onlineShowTakeover(true)" title="Chuyển quyền quản trò sang máy khác"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Chuyển quyền</button>');
             };
         })();
 
@@ -12998,7 +13044,7 @@ var qrcode = function() {
                 let fl = document.getElementById('gc-filters'); if (!fl) return;
                 let f = window._gmChatFilter, list = window._gmChat, U = window._gmUnreadCh;
                 let totalU = Object.values(U).reduce((a, b) => a + (b || 0), 0);
-                let chips = [['all', 'Tất cả', totalU]].concat(Object.keys(CH_INFO).filter(c => c === 'public' || c === 'dm' || c === 'wolves' || (c === 'couple' && gameHasCouple()) || (c === 'dead' && (state.players || []).some(p => !p.isAlive)) || list.some(m => m.ch === c) || ((window._gmPermNames || {})[c] || []).length).map(c => [c, CH_INFO[c].ic + ' ' + CH_INFO[c].name, U[c] || 0]));
+                let chips = [['all', 'Tất cả', totalU]].concat(Object.keys(CH_INFO).filter(c => c === 'public' || c === 'dm' || c === 'wolves' || (c === 'couple' && gameHasCouple()) || (c === 'dead' && (state.players || []).some(p => !p.isAlive)) || list.some(m => m.ch === c) || ((window._gmPermNames || {})[c] || []).length).map(c => [c, `<i class="fa-solid fa-${({ public: 'comments', wolves: 'paw', couple: 'heart', dead: 'ghost', dm: 'envelope', muted: 'comment-slash' })[c] || 'comment'}" aria-hidden="true"></i> ` + CH_INFO[c].name, U[c] || 0]));
                 fl.innerHTML = chips.map(([k, t, u]) => `<button type="button" class="gc-f${f === k ? ' on' : ''}${u ? ' has-u' : ''}" onclick="gmFilter('${k}')">${t}${u && k !== 'all' ? `<em class="gc-ub">${u > 99 ? '99+' : u}</em>` : ''}</button>`).join('');
                 let feed = document.getElementById('gc-feed');
                 if (feed && !feed._jumpHook) { feed._jumpHook = true; feed.addEventListener('scroll', () => { if (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 40) { let b = document.getElementById('gc-jump'); if (b) b.classList.add('hidden'); window._gmNewBelow = 0; } }); }
@@ -13117,7 +13163,7 @@ var qrcode = function() {
                     let n = window._gmPermNames || {}, ps = (state.online && state.online.players) || [];
                     row.classList.remove('hidden');
                     row.innerHTML = ps.map(p => { let u = (window._gmUnreadDm || {})[p.id] || 0, rn = roleNameOf(p.name), turn = (n.dm || []).includes(p.name);
-                        return `<button type="button" class="gc-peer${peer === p.id ? ' on' : ''}${u ? ' has-u' : ''}" onclick="gmPickPeer('${p.id}')">${turn ? '🎯 ' : ''}${escapeHtml(p.name)}${rn ? `<small>${escapeHtml(rn)}</small>` : ''}${u ? `<em class="gc-ub">${u}</em>` : ''}</button>`; }).join('');
+                        return `<button type="button" class="gc-peer${peer === p.id ? ' on' : ''}${u ? ' has-u' : ''}" onclick="gmPickPeer('${p.id}')">${turn ? '<i class="fa-solid fa-crosshairs" aria-hidden="true" title="Đang tới lượt"></i> ' : ''}${escapeHtml(p.name)}${rn ? `<small>${escapeHtml(rn)}</small>` : ''}${u ? `<em class="gc-ub">${u}</em>` : ''}</button>`; }).join('');
                 } else row.classList.add('hidden');
                 // lọc tin theo người đang chọn
                 if (f === 'dm' && peer) {
@@ -13216,7 +13262,7 @@ var qrcode = function() {
             closeCbx();
             let opts = [...sel.options].filter(o => !o.disabled), pop = document.createElement('div'), uid = 'cbx' + Math.random().toString(36).slice(2, 7);
             pop.className = 'cbx-pop';
-            pop.innerHTML = `<input type="text" role="combobox" aria-expanded="true" aria-controls="${uid}" aria-autocomplete="list" placeholder="Gõ tên để tìm…" autocomplete="off"><div class="cbx-list" role="listbox" id="${uid}"></div>`;
+            pop.innerHTML = `<input type="text" role="combobox" aria-label="Tìm tên" aria-expanded="true" aria-controls="${uid}" aria-autocomplete="list" placeholder="Gõ tên để tìm…" autocomplete="off"><div class="cbx-list" role="listbox" id="${uid}"></div>`;
             document.body.appendChild(pop);
             let b = btn.getBoundingClientRect(), W = Math.min(340, innerWidth * .92), left = Math.min(Math.max(8, b.right - W), innerWidth - W - 8);
             let below = b.bottom + 6, H = Math.min(innerHeight * .6, 420), top = below + H > innerHeight - 8 ? Math.max(8, b.top - H - 6) : below;
@@ -13294,8 +13340,8 @@ var qrcode = function() {
                 _tools.apply(this, arguments);
                 let d = document.getElementById('gm-chat'), tools = document.getElementById('gc-tools'); if (!d || !tools || document.getElementById('gc-tools-toggle')) return;
                 let b = document.createElement('button'); b.type = 'button'; b.id = 'gc-tools-toggle'; b.className = 'gc-tools-toggle'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'gc-tools');
-                b.textContent = '⚙️ Công cụ: chế độ chậm, ghim tin, chuyển quyền ▸';
-                b.onclick = () => { let open = d.classList.toggle('tools-open'); b.setAttribute('aria-expanded', open); b.textContent = `⚙️ Công cụ: chế độ chậm, ghim tin, chuyển quyền ${open ? '▾' : '▸'}`; if (open) growFromTap(tools); };
+                b.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i> Công cụ: chế độ chậm, ghim tin, chuyển quyền ▸';
+                b.onclick = () => { let open = d.classList.toggle('tools-open'); b.setAttribute('aria-expanded', open); b.innerHTML = `<i class="fa-solid fa-gear" aria-hidden="true"></i> Công cụ: chế độ chậm, ghim tin, chuyển quyền ${open ? '▾' : '▸'}`; if (open) growFromTap(tools); };
                 tools.insertAdjacentElement('beforebegin', b);
             };
         })();
@@ -13326,8 +13372,8 @@ function vcCloseSheet() { const s = document.getElementById('vc-sheet'); if (s) 
 function vcOpenSheet(btn, o) {
     vcCloseSheet(); if (o.disabled && o.disabled()) return;
     const s = document.createElement('div'); s.id = 'vc-sheet'; s.className = 'vc-sheet'; s.setAttribute('role', 'menu');
-    s.innerHTML = `<button type="button" role="menuitem" class="vc-opt" data-k="rec" ${VC.rec ? '' : 'disabled'}><b>🎙️ Gửi tin nhắn thoại</b><small>${VC.rec ? 'Tối đa 30 giây' : 'Máy/trình duyệt này không ghi âm được'}</small></button>
-        <button type="button" role="menuitem" class="vc-opt" data-k="stt" ${VC.stt ? '' : 'disabled'}><b>📝 Nói để nhập chữ</b><small>${VC.stt ? 'Nói tiếng Việt, chữ hiện vào ô nhập để bạn sửa rồi gửi' : 'Trình duyệt này chưa hỗ trợ (thử Chrome hoặc Safari)'}</small></button>`;
+    s.innerHTML = `<button type="button" role="menuitem" class="vc-opt" data-k="rec" ${VC.rec ? '' : 'disabled'}><b><i class="fa-solid fa-microphone" aria-hidden="true"></i> Gửi tin nhắn thoại</b><small>${VC.rec ? 'Tối đa 30 giây' : 'Máy/trình duyệt này không ghi âm được'}</small></button>
+        <button type="button" role="menuitem" class="vc-opt" data-k="stt" ${VC.stt ? '' : 'disabled'}><b><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Nói để nhập chữ</b><small>${VC.stt ? 'Nói tiếng Việt, chữ hiện vào ô nhập để bạn sửa rồi gửi' : 'Trình duyệt này chưa hỗ trợ (thử Chrome hoặc Safari)'}</small></button>`;
     document.body.appendChild(s);
     const b = btn.getBoundingClientRect(), W = Math.min(300, innerWidth - 16), left = Math.min(Math.max(8, b.right - W), innerWidth - W - 8);
     s.style.left = left + 'px'; s.style.bottom = (innerHeight - b.top + 8) + 'px'; s.style.width = W + 'px';
@@ -13455,9 +13501,9 @@ document.addEventListener('click', e => {
             let p = document.getElementById('admin-panel'); if (!p || document.getElementById('adm-assist')) return;
             let d = document.createElement('div'); d.id = 'adm-assist'; d.className = 'admin-ring-toggles';
             d.innerHTML = `<div class="art-title">Trợ lý quản trò</div>
-                <label class="art"><input type="checkbox" id="opt-tts"> 🔊 Giọng đọc lời dẫn (tiếng Việt)</label>
+                <label class="art"><input type="checkbox" id="opt-tts"> <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Giọng đọc lời dẫn (tiếng Việt)</label>
                 <div class="art-sub"><span id="tts-voice">${escapeHtml(ttsVoiceLabel())}</span> <button type="button" id="tts-test">▶ Nghe thử</button></div>
-                <label class="art"><input type="checkbox" id="opt-auto"> ⏭️ Tự chuyển bước khi người chơi đã chọn xong (online)</label>
+                <label class="art"><input type="checkbox" id="opt-auto"> <i class="fa-solid fa-forward" aria-hidden="true"></i> Tự chuyển bước khi người chơi đã chọn xong (online)</label>
                 <div class="art-sub">Chờ <select id="opt-auto-sec"><option value="3">3</option><option value="5">5</option><option value="8">8</option></select> giây trước khi chuyển — luôn có nút Huỷ</div>`;
             p.insertBefore(d, p.children[1] || null);
             let tts = d.querySelector('#opt-tts'), auto = d.querySelector('#opt-auto'), sec = d.querySelector('#opt-auto-sec');
@@ -13481,7 +13527,7 @@ document.addEventListener('click', e => {
             ensureGmTools = function () {
                 _tools.apply(this, arguments);
                 let send = document.getElementById('gc-send'); if (!send || document.getElementById('gc-mic')) return;
-                let b = document.createElement('button'); b.type = 'button'; b.id = 'gc-mic'; b.className = 'vc-mic'; b.textContent = '🎤';
+                let b = document.createElement('button'); b.type = 'button'; b.id = 'gc-mic'; b.className = 'vc-mic'; b.innerHTML = '<i class="fa-solid fa-microphone" aria-hidden="true"></i>';
                 b.setAttribute('aria-label', 'Tin nhắn thoại hoặc nói để nhập chữ'); b.setAttribute('aria-haspopup', 'menu');
                 b.onclick = () => vcOpenSheet(b, { host: document.getElementById('gm-chat'), input: document.getElementById('gc-in'), error: onlineToast, onVoice: gmSendVoice, disabled: () => !gmRoomTarget() });
                 send.insertAdjacentElement('beforebegin', b);
@@ -13573,9 +13619,9 @@ document.addEventListener('click', e => {
             mountAssistToggles = function () {
                 _m.apply(this, arguments);
                 let d = document.getElementById('adm-assist'); if (!d || document.getElementById('opt-turn')) return;
-                d.insertAdjacentHTML('beforeend', `<label class="art">⏳ Thời gian mỗi lượt đêm (online) <select id="opt-turn"><option value="0">Tắt</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="40">40 giây</option><option value="60">60 giây</option><option value="90">90 giây</option></select></label>
+                d.insertAdjacentHTML('beforeend', `<label class="art"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Thời gian mỗi lượt đêm (online) <select id="opt-turn"><option value="0">Tắt</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="40">40 giây</option><option value="60">60 giây</option><option value="90">90 giây</option></select></label>
                     <div class="art-sub">Người chơi thấy đồng hồ đếm ngược; hết giờ thì máy họ được nhắc và bạn được báo.</div>
-                    <label class="art"><input type="checkbox" id="opt-pubvotes"> 🗳️ Công khai kết quả đề cử (ai đề cử ai)</label>`);
+                    <label class="art"><input type="checkbox" id="opt-pubvotes"> <i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Công khai kết quả đề cử (ai đề cử ai)</label>`);
                 let t = d.querySelector('#opt-turn'), pv = d.querySelector('#opt-pubvotes');
                 t.value = String(gmOpts.turnSec ?? 40); pv.checked = !!gmOpts.pubVotes;
                 t.onchange = () => { gmOpts.turnSec = +t.value; gmOptsSave(); _turnDl = null; _fieldsSent = {}; };
@@ -13630,7 +13676,7 @@ document.addEventListener('click', e => {
                 if (!on) { if (bar) bar.remove(); return; }
                 if (!bar) { bar = document.createElement('div'); bar.id = 'gc-peerbar'; bar.className = 'gc-peerbar'; feed.insertAdjacentElement('beforebegin', bar); }
                 let id = window._gmDmPeer, nm = gmPlayerName(id), rn = roleNameOf(nm);
-                bar.innerHTML = `<span>✉️ Đang nhắn riêng <b>${escapeHtml(nm)}</b>${rn ? ' — ' + escapeHtml(rn) : ''}</span><button type="button" onclick="gmNudge('${id}')" aria-label="Gọi ${escapeHtml(nm)}">🔔 Gọi</button>`;
+                bar.innerHTML = `<span>✉️ Đang nhắn riêng <b>${escapeHtml(nm)}</b>${rn ? ' — ' + escapeHtml(rn) : ''}</span><button type="button" onclick="gmNudge('${id}')" aria-label="Gọi ${escapeHtml(nm)}"><i class="fa-solid fa-bell" aria-hidden="true"></i> Gọi</button>`;
             };
         })();
         // ---------- 1. Quản trò mất kết nối: thanh báo + gửi lại toàn bộ trạng thái khi nối lại ----------
@@ -13664,7 +13710,7 @@ document.addEventListener('click', e => {
                 let on = mq.matches && document.body.classList.contains('gm-docked'), p = ensurePill();
                 let U = Object.values(window._gmUnreadCh || {}).reduce((a, b) => a + (b || 0), 0);
                 p.classList.toggle('show', on); p.classList.toggle('up', chatInView);
-                p.innerHTML = chatInView ? '⬆ Lên trên' : `💬 Chat${U ? `<em>${U > 99 ? '99+' : U}</em>` : ''}`;
+                p.innerHTML = chatInView ? '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Lên trên' : `<i class="fa-solid fa-comments" aria-hidden="true"></i> Chat${U ? `<em>${U > 99 ? '99+' : U}</em>` : ''}`;
                 p.setAttribute('aria-label', chatInView ? 'Lên lại vòng làng' : `Tới khung chat${U ? ', ' + U + ' tin chưa đọc' : ''}`);
             }
             // điện thoại: không tự đặt con trỏ vào ô chat khi khung chat đang ở dưới (tránh trang tự cuộn khỏi vòng làng)
@@ -13802,7 +13848,7 @@ document.addEventListener('click', e => {
             mountAssistToggles = function () {
                 _m.apply(this, arguments);
                 let d = document.getElementById('adm-assist'); if (!d || document.getElementById('opt-autoday')) return;
-                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-autoday"> 🤖 Tự động ban ngày (online): đề cử 15s → công bố 15s → biện minh 30s/người → bỏ phiếu treo 15s</label>`);
+                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-autoday"> <i class="fa-solid fa-gears" aria-hidden="true"></i> Tự động ban ngày (online): đề cử 15s → công bố 15s → biện minh 30s/người → bỏ phiếu treo 15s</label>`);
                 let c = d.querySelector('#opt-autoday'); c.checked = !!gmOpts.autoDay; c.onchange = () => { gmOpts.autoDay = c.checked; gmOptsSave(); };
             };
         })();
@@ -13828,7 +13874,7 @@ document.addEventListener('click', e => {
                 <label class="ds-l">Tên bộ bài <input id="ds-name" maxlength="40" value="Bộ ${total} lá"></label>
                 <div class="ds-roles">${ROLES_DB.filter(r => deck[r.id]).map(r => `<span>${escapeHtml(r.name)}${deck[r.id] > 1 ? ' ×' + deck[r.id] : ''}</span>`).join('')}</div>
                 <div id="ds-qr" class="tk-qr"></div><p class="tk-p">Quản trò khác quét mã hoặc mở link là bộ bài được thêm vào danh sách "bộ bài đã lưu" của họ.</p>
-                <div class="ds-btns"><button type="button" id="ds-share">📤 Chia sẻ</button><button type="button" id="ds-copy">📋 Chép link</button><button type="button" class="tk-close">Đóng</button></div></div>`;
+                <div class="ds-btns"><button type="button" id="ds-share"><i class="fa-solid fa-share-from-square" aria-hidden="true"></i> Chia sẻ</button><button type="button" id="ds-copy"><i class="fa-solid fa-copy" aria-hidden="true"></i> Chép link</button><button type="button" class="tk-close">Đóng</button></div></div>`;
             document.body.appendChild(ov); draw();
             ov.querySelector('#ds-name').oninput = draw;
             ov.querySelector('#ds-copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText(ov._link).then(() => onlineToast ? onlineToast('Đã chép link bộ bài') : null);
@@ -13860,7 +13906,7 @@ document.addEventListener('click', e => {
             renderDeckPresetUI = function () {
                 _p.apply(this, arguments);
                 let c = document.getElementById('deck-preset-area'); if (!c || c.querySelector('.share-deck')) return;
-                let r = c.querySelector('.rand-deck'); let btn = '<button type="button" class="deck-tool share-deck" onclick="openDeckShare()">🔗 Chia sẻ bộ bài</button>';
+                let r = c.querySelector('.rand-deck'); let btn = '<button type="button" class="deck-tool share-deck" onclick="openDeckShare()"><i class="fa-solid fa-link" aria-hidden="true"></i> Chia sẻ bộ bài</button>';
                 r ? r.insertAdjacentHTML('afterend', btn) : c.insertAdjacentHTML('afterbegin', btn);
             };
         })();
@@ -14006,7 +14052,7 @@ document.addEventListener('click', e => {
                   <label>Số lá tối đa<input name="max" type="number" min="1" max="10" step="1" value="${+d.max || 1}"></label></div>
                 <label>Thắng khi (để trống = theo phe)<input name="win" maxlength="160" value="${escapeHtml(d.win || '')}"></label>
                 <p class="tk-p">App ghi lại lựa chọn của vai này (mũi tên trên vòng làng, người chơi online tự bấm, ghi vào nhật ký). <b>Hệ quả</b> (chết, được bảo vệ…) do quản trò tự xử lý. Tiên Tri soi ra theo phe.</p>
-                <div class="ds-btns"><button type="submit" id="cr-save">💾 ${editId ? 'Lưu thay đổi' : 'Tạo vai'}</button>${editId ? '<button type="button" onclick="openCustomRoles()">+ Tạo vai khác</button>' : ''}<button type="button" class="tk-close">Đóng</button></div>
+                <div class="ds-btns"><button type="submit" id="cr-save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> ${editId ? 'Lưu thay đổi' : 'Tạo vai'}</button>${editId ? '<button type="button" onclick="openCustomRoles()">+ Tạo vai khác</button>' : ''}<button type="button" class="tk-close">Đóng</button></div>
               </form></div>`;
             document.body.appendChild(ov);
             let f = ov.querySelector('#cr-form');
@@ -14036,7 +14082,7 @@ document.addEventListener('click', e => {
             renderDeckPresetUI = function () {
                 _p.apply(this, arguments);
                 let c = document.getElementById('deck-preset-area'); if (!c || c.querySelector('.cr-open')) return;
-                c.insertAdjacentHTML('afterbegin', '<button type="button" class="deck-tool cr-open" onclick="openCustomRoles()">⭐ Vai tự tạo</button>');
+                c.insertAdjacentHTML('afterbegin', '<button type="button" class="deck-tool cr-open" onclick="openCustomRoles()"><i class="fa-solid fa-star" aria-hidden="true"></i> Vai tự tạo</button>');
             };
             // chia sẻ bộ bài: gửi kèm định nghĩa vai tự tạo
             const _link = deckShareLink;
@@ -14175,10 +14221,10 @@ document.addEventListener('click', e => {
                 let by = {}; Object.entries(F.votes || {}).forEach(([vv, t]) => (by[t] = by[t] || []).push(vv));
                 let ban = banishedNow(), names = aliveNames().filter(n => !(F.defended || []).includes(n)).sort((x, y) => (by[y] || []).length - (by[x] || []).length);
                 return names.map(n => `<div class="vt-row${(by[n] || []).length ? ' top' : ''}">${avatarHtml(n, 26)}<b>${escapeHtml(n)}</b><span class="vt-n">${(by[n] || []).length}</span>
-                    ${ban.includes(n) ? '<span class="fp-ban">cấm túc</span>' : `<button type="button" class="vt-up" onclick="flowPick(this.dataset.n)" data-n="${escapeHtml(n)}">⬆️ Lên giàn</button>`}<div class="vt-who">${(by[n] || []).map(escapeHtml).join(', ') || '—'}</div></div>`).join('');
+                    ${ban.includes(n) ? '<span class="fp-ban">cấm túc</span>' : `<button type="button" class="vt-up" onclick="flowPick(this.dataset.n)" data-n="${escapeHtml(n)}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Lên giàn</button>`}<div class="vt-who">${(by[n] || []).map(escapeHtml).join(', ') || '—'}</div></div>`).join('');
             };
-            if (F.ph === 'pick') html = `<div class="vt-head">⬆️ Chọn người lên giàn <span>số phiếu đề cử</span></div>${pickList()}<button type="button" class="fp-btn ghost" onclick="flowSleep()">🌙 Không ai lên giàn — làng đi ngủ</button>`;
-            else if (F.ph === 'def') html = `<div class="vt-head">🗣️ ${escapeHtml(a)} đang biện minh</div><div class="vt-hint">Chỉnh thời gian bằng các nút ± ở giữa vòng làng. Hết giờ thì tự chuyển sang bỏ phiếu sống / chết.</div><button type="button" class="fp-btn" onclick="startLive()">⚖️ Cho bỏ phiếu ngay</button>`;
+            if (F.ph === 'pick') html = `<div class="vt-head">⬆️ Chọn người lên giàn <span>số phiếu đề cử</span></div>${pickList()}<button type="button" class="fp-btn ghost" onclick="flowSleep()"><i class="fa-solid fa-moon" aria-hidden="true"></i> Không ai lên giàn — làng đi ngủ</button>`;
+            else if (F.ph === 'def') html = `<div class="vt-head">🗣️ ${escapeHtml(a)} đang biện minh</div><div class="vt-hint">Chỉnh thời gian bằng các nút ± ở giữa vòng làng. Hết giờ thì tự chuyển sang bỏ phiếu sống / chết.</div><button type="button" class="fp-btn" onclick="startLive()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Cho bỏ phiếu ngay</button>`;
             else if (F.ph === 'live') { let n = Object.keys(F.lv || {}).length; html = `<div class="vt-head">⚖️ Đang bỏ phiếu bí mật: ${escapeHtml(a)} sống hay chết? <span>còn ${Math.max(0, Math.ceil((F.until - Date.now()) / 1000))} giây</span></div><div class="vt-hint">${n}/${flowVoters().length} người đã bỏ phiếu. Ai không chọn sẽ được tính là 👍 sống.</div>`; }
             else if (F.ph === 'res') {
                 let r = F.result || {}, word = { eq: 'Một nửa', gt: '<b style="color:#f87171">Hơn</b> một nửa', lt: '<b style="color:#4ade80">Ít hơn</b> một nửa' }[F.cmp];
@@ -14186,7 +14232,7 @@ document.addEventListener('click', e => {
                 html = `<div class="fp-title">⚖️ ${word} làng vote <b>${escapeHtml(a)}</b> chết <small>(👎 ${r.die} / ${r.alive} người còn sống)</small></div>
                     <div class="hg-row"><span class="hg-l">👎 chết</span><span class="hg-bar y"><i style="width:${Math.round(r.die / Math.max(1, r.alive) * 100)}%"></i></span><b class="hg-c">${r.die}</b></div><div class="hg-who">${dies.map(escapeHtml).join(', ') || '—'}</div>
                     <div class="hg-row"><span class="hg-l">👍 sống</span><span class="hg-bar n"><i style="width:${Math.round(r.live / Math.max(1, r.alive) * 100)}%"></i></span><b class="hg-c">${r.live}</b></div><div class="hg-who">${lives.map(escapeHtml).join(', ') || '—'}</div>
-                    <div class="fp-btns"><button type="button" class="fp-btn red" onclick="flowHang()">⚖️ Treo cổ ${escapeHtml(a)}</button><button type="button" class="fp-btn" onclick="flowNext()">⬆️ Đưa người khác lên giàn</button><button type="button" class="fp-btn ghost" onclick="flowSleep()">🌙 Không treo ai — đi ngủ</button></div>`;
+                    <div class="fp-btns"><button type="button" class="fp-btn red" onclick="flowHang()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Treo cổ ${escapeHtml(a)}</button><button type="button" class="fp-btn" onclick="flowNext()"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Đưa người khác lên giàn</button><button type="button" class="fp-btn ghost" onclick="flowSleep()"><i class="fa-solid fa-moon" aria-hidden="true"></i> Không treo ai — đi ngủ</button></div>`;
             }
             if (box._h !== html) { box._h = html; box.innerHTML = html; }
         }
@@ -14280,7 +14326,7 @@ document.addEventListener('click', e => {
                     <div class="hg-row"><span class="hg-l">👎 chết</span><span class="hg-bar y"><i style="width:${Math.round(r.die / Math.max(1, r.n) * 100)}%"></i></span><b class="hg-c">${r.die}</b></div><div class="hg-who">${dies.map(tag).join(', ') || '—'}</div>
                     <div class="hg-row"><span class="hg-l">👍 sống</span><span class="hg-bar n"><i style="width:${Math.round(r.live / Math.max(1, r.n) * 100)}%"></i></span><b class="hg-c">${r.live}</b></div><div class="hg-who">${lives.map(tag).join(', ') || '—'}</div>
                     ${out.length ? `<div class="vt-hint">Không được bỏ phiếu (cấm túc / mất não): ${out.map(escapeHtml).join(', ')}</div>` : ''}
-                    <div class="fp-btns"><button type="button" class="fp-btn red" onclick="flowHang()">⚖️ Treo cổ ${escapeHtml(a)}</button><button type="button" class="fp-btn" onclick="flowNext()">⬆️ Đưa người khác lên giàn</button><button type="button" class="fp-btn ghost" onclick="flowSleep()">🌙 Không treo ai — đi ngủ</button></div>`;
+                    <div class="fp-btns"><button type="button" class="fp-btn red" onclick="flowHang()"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Treo cổ ${escapeHtml(a)}</button><button type="button" class="fp-btn" onclick="flowNext()"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Đưa người khác lên giàn</button><button type="button" class="fp-btn ghost" onclick="flowSleep()"><i class="fa-solid fa-moon" aria-hidden="true"></i> Không treo ai — đi ngủ</button></div>`;
                 if (box._h !== html) { box._h = html; box.innerHTML = html; }
             };
         })();
@@ -14313,7 +14359,7 @@ document.addEventListener('click', e => {
                 if (gmOpts.autoDay && onlineActive() && state.online.locked && state.currentView === 'view-day-discuss' && !flowNow() && !onlineVoteOpen()) {   // đã tự mở biểu quyết bằng tay -> hiện bảng đếm phiếu thật
                     let host = document.querySelector('#view-day-discuss .flex-1') || document.getElementById('view-day-discuss'), box = document.getElementById('vote-tally');
                     if (!box && host) { box = document.createElement('div'); box.id = 'vote-tally'; host.insertBefore(box, host.firstChild); }
-                    let html = `<div class="vt-head">🤖 Đề cử bí mật sẽ tự mở khi hết giờ thảo luận</div><div class="vt-hint">Muốn rút ngắn thì chỉnh đồng hồ ở giữa vòng làng, hoặc:</div><button type="button" class="fp-btn ghost" onclick="endDiscussNow()">⏭ Kết thúc thảo luận ngay</button>`;
+                    let html = `<div class="vt-head"><i class="fa-solid fa-clock" aria-hidden="true"></i> Đề cử bí mật sẽ tự mở khi hết giờ thảo luận</div><div class="vt-hint">Muốn rút ngắn thì chỉnh đồng hồ ở giữa vòng làng, hoặc:</div><button type="button" class="fp-btn ghost" onclick="endDiscussNow()"><i class="fa-solid fa-forward" aria-hidden="true"></i> Kết thúc thảo luận ngay</button>`;
                     if (box && box._h !== html) { box._h = html; box.innerHTML = html; }
                     return;
                 }
@@ -14331,12 +14377,12 @@ document.addEventListener('click', e => {
                 let w = n => (by[n] || []).reduce((t, x) => t + mayorW(x), 0), ban = banishedNow();
                 let names = aliveNames().filter(n => !(F.defended || []).includes(n)).sort((x, y) => w(y) - w(x));
                 let row = n => `<div class="vt-row${w(n) ? ' top' : ''}">${avatarHtml(n, 26)}<b>${escapeHtml(n)}</b><span class="vt-n">${w(n)}</span>
-                    ${ban.includes(n) ? '<span class="fp-ban">cấm túc</span>' : `<button type="button" class="vt-up" onclick="flowPick(this.dataset.n)" data-n="${escapeHtml(n)}">⬆️ Lên giàn</button>`}<div class="vt-who">${(by[n] || []).map(escapeHtml).join(', ') || '—'}</div></div>`;
+                    ${ban.includes(n) ? '<span class="fp-ban">cấm túc</span>' : `<button type="button" class="vt-up" onclick="flowPick(this.dataset.n)" data-n="${escapeHtml(n)}"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Lên giàn</button>`}<div class="vt-who">${(by[n] || []).map(escapeHtml).join(', ') || '—'}</div></div>`;
                 let hot = names.filter(n => w(n) > 0), rest = names.filter(n => !w(n));
                 let open = box.querySelector('details.fp-rest') && box.querySelector('details.fp-rest').open;
                 let html = `<div class="vt-head">⬆️ Chọn người lên giàn <span>số phiếu đề cử</span></div>${hot.map(row).join('') || '<div class="vt-hint">Không ai được đề cử.</div>'}
                     ${rest.length ? `<details class="fp-rest"${open || !hot.length ? ' open' : ''}><summary>Người khác (${rest.length})</summary>${rest.map(row).join('')}</details>` : ''}
-                    <button type="button" class="fp-btn ghost" onclick="flowSleep()">🌙 Không ai lên giàn — làng đi ngủ</button>`;
+                    <button type="button" class="fp-btn ghost" onclick="flowSleep()"><i class="fa-solid fa-moon" aria-hidden="true"></i> Không ai lên giàn — làng đi ngủ</button>`;
                 if (box._h !== html) { box._h = html; box.innerHTML = html; }
             };
         })();
@@ -14412,7 +14458,7 @@ document.addEventListener('click', e => {
             let P = getDeckPresets(), total = ROLES_DB.reduce((s, r) => s + (state.deck[r.id] || 0), 0);
             let ov = document.createElement('div'); ov.className = 'tk-ov ds-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Bộ bài đã lưu');
             ov.innerHTML = `<div class="tk-card" style="max-width:440px;text-align:left"><div class="tk-h">💾 Bộ bài đã lưu</div>
-                ${total ? `<button type="button" class="fp-btn" id="dsv-save" style="width:100%">💾 Lưu bộ hiện tại (${total} lá)</button>` : '<p class="tk-p">Chọn vai trước rồi mới lưu được.</p>'}
+                ${total ? `<button type="button" class="fp-btn" id="dsv-save" style="width:100%"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Lưu bộ hiện tại (${total} lá)</button>` : '<p class="tk-p">Chọn vai trước rồi mới lưu được.</p>'}
                 <div class="dsv-list">${P.length ? P.map((p, i) => `<div class="cr-row"><b>${escapeHtml(p.name)}</b><span>${p.total} lá</span><button type="button" data-load="${i}">Dùng</button><button type="button" class="cr-del" data-del="${i}">Xoá</button></div>`).join('') : '<p class="tk-p">Chưa có bộ bài nào được lưu.</p>'}</div>
                 <div class="ds-btns"><button type="button" class="tk-close">Đóng</button></div></div>`;
             document.body.appendChild(ov);
@@ -14427,10 +14473,10 @@ document.addEventListener('click', e => {
             let n = getDeckPresets().length, chat = document.body.classList.contains('gm-docked');
             let U = Object.values(window._gmUnreadCh || {}).reduce((a, b) => a + (b || 0), 0);
             let html = `<div class="deck-row${chat ? ' c4' : ''}">
-                <button type="button" class="deck-tool rand-deck" onclick="randomBalancedDeck()">🎲 Ngẫu nhiên</button>
-                <button type="button" class="deck-tool share-deck" onclick="openDeckShare()">🔗 Chia sẻ</button>
-                <button type="button" class="deck-tool saved-deck" onclick="openDeckSaved()">💾 Bộ bài${n ? ` (${n})` : ''}</button>
-                ${chat ? `<button type="button" class="deck-tool chat-deck" onclick="deckChatJump()">💬 Chat${U ? `<em>${U > 99 ? '99+' : U}</em>` : ''}</button>` : ''}</div>`;
+                <button type="button" class="deck-tool rand-deck" onclick="randomBalancedDeck()"><i class="fa-solid fa-dice" aria-hidden="true"></i> Ngẫu nhiên</button>
+                <button type="button" class="deck-tool share-deck" onclick="openDeckShare()"><i class="fa-solid fa-link" aria-hidden="true"></i> Chia sẻ</button>
+                <button type="button" class="deck-tool saved-deck" onclick="openDeckSaved()"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Bộ bài${n ? ` (${n})` : ''}</button>
+                ${chat ? `<button type="button" class="deck-tool chat-deck" onclick="deckChatJump()"><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat${U ? `<em>${U > 99 ? '99+' : U}</em>` : ''}</button>` : ''}</div>`;
             if (c._h !== html) { c._h = html; c.innerHTML = html; }
         };
         (function () {
@@ -14439,7 +14485,7 @@ document.addEventListener('click', e => {
                 let r = _rd.apply(this, arguments);
                 try {
                     let ind = document.querySelector('#view-deck .deck-fac-independent');
-                    if (ind && !ind.querySelector('.cr-open-inline')) ind.insertAdjacentHTML('beforeend', '<div class="cr-inline-wrap"><button type="button" class="cr-open-inline" onclick="openCustomRoles()">⭐ Vai tự tạo — tạo vai mới của nhóm bạn</button></div>');
+                    if (ind && !ind.querySelector('.cr-open-inline')) ind.insertAdjacentHTML('beforeend', '<div class="cr-inline-wrap"><button type="button" class="cr-open-inline" onclick="openCustomRoles()"><i class="fa-solid fa-star" aria-hidden="true"></i> Vai tự tạo — tạo vai mới của nhóm bạn</button></div>');
                     renderDeckPresetUI();
                 } catch (e) {}
                 return r;
@@ -14690,7 +14736,7 @@ document.addEventListener('click', e => {
             mountAssistToggles = function () {
                 _m.apply(this, arguments);
                 let d = document.getElementById('adm-assist'); if (!d || document.getElementById('opt-specrev')) return;
-                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-specrev"> 👀 Khán giả xem được vai + nhật ký (như người chết)</label>`);
+                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-specrev"> <i class="fa-solid fa-eye" aria-hidden="true"></i> Khán giả xem được vai + nhật ký (như người chết)</label>`);
                 let c = d.querySelector('#opt-specrev'); c.checked = !!gmOpts.specReveal; c.onchange = () => { gmOpts.specReveal = c.checked; gmOptsSave(); };
             };
         })();
@@ -14817,7 +14863,7 @@ document.addEventListener('click', e => {
                     if (id === 'wolf_hound') {
                         let cur = state.houndChoice || '';
                         c.insertAdjacentHTML('beforeend', `<div class="r1-block mb-3"><div class="gm-only-note">Hỏi người giữ vai Chó Sói rồi bấm lựa chọn của họ:</div><div class="hound-row r-choice" data-label="Bạn theo phe nào?">
-                            <button type="button" class="hound-b${cur === 'village' ? ' on' : ''}" data-v="village">🏡 Theo Phe Dân Làng</button><button type="button" class="hound-b wolfc${cur === 'wolf' ? ' on' : ''}" data-v="wolf">🐺 Theo Phe Ma Sói</button></div>
+                            <button type="button" class="hound-b${cur === 'village' ? ' on' : ''}" data-v="village"><i class="fa-solid fa-house" aria-hidden="true"></i> Theo Phe Dân Làng</button><button type="button" class="hound-b wolfc${cur === 'wolf' ? ' on' : ''}" data-v="wolf"><i class="fa-solid fa-paw" aria-hidden="true"></i> Theo Phe Ma Sói</button></div>
                             <p class="text-xs text-slate-400 mt-2">Chọn Sói: dậy cùng bầy ngay đêm nay. Không chọn: tính là Dân Làng.</p></div>`);
                         c.querySelectorAll('.hound-b').forEach(b => b.onclick = () => { houndSet(b.dataset.v); renderNightStep(); });
                     }
@@ -14927,7 +14973,7 @@ document.addEventListener('click', e => {
                 let show = state.currentView === 'view-day-execute' && j && !state.judgeUsed;
                 if (!show) { if (box) box.remove(); return; }
                 if (!box) { box = document.createElement('div'); box.id = 'judge-box'; let host = v.querySelector('.flex-1') || v; host.insertBefore(box, host.firstChild); }
-                let html = `<button type="button" class="judge-b${state.judgeArmed ? ' on' : ''}" onclick="state.judgeArmed=!state.judgeArmed; try{saveGame()}catch(e){}">⚖️ Thẩm Phán (${escapeHtml(j.name)}): ${state.judgeArmed ? 'ĐÃ kích hoạt — treo xong sẽ bỏ phiếu lần 2' : 'kích hoạt bỏ phiếu treo cổ lần 2 (1 lần/ván)'}</button>`;
+                let html = `<button type="button" class="judge-b${state.judgeArmed ? ' on' : ''}" onclick="state.judgeArmed=!state.judgeArmed; try{saveGame()}catch(e){}"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Thẩm Phán (${escapeHtml(j.name)}): ${state.judgeArmed ? 'ĐÃ kích hoạt — treo xong sẽ bỏ phiếu lần 2' : 'kích hoạt bỏ phiếu treo cổ lần 2 (1 lần/ván)'}</button>`;
                 if (box._h !== html) { box._h = html; box.innerHTML = html; }
             } catch (e) {}
         }, 500);
@@ -15077,7 +15123,7 @@ document.addEventListener('click', e => {
                 let show = state.currentView === 'view-day-execute' && sv && !state.servantUsed;
                 if (!show) { if (box) box.remove(); return; }
                 if (!box) { box = document.createElement('div'); box.id = 'servant-box'; let host = v.querySelector('.flex-1') || v; host.insertBefore(box, host.firstChild); }
-                let html = `<button type="button" class="judge-b servant-b${state.servantArmed ? ' on' : ''}" onclick="state.servantArmed=!state.servantArmed; try{saveGame()}catch(e){}">🧹 Người Hầu (${escapeHtml(sv.name)}): ${state.servantArmed ? 'ĐÃ lộ diện — sẽ nhận vai của người bị treo' : 'nhận vai của người sắp bị treo (1 lần/ván)'}</button>`;
+                let html = `<button type="button" class="judge-b servant-b${state.servantArmed ? ' on' : ''}" onclick="state.servantArmed=!state.servantArmed; try{saveGame()}catch(e){}"><i class="fa-solid fa-broom" aria-hidden="true"></i> Người Hầu (${escapeHtml(sv.name)}): ${state.servantArmed ? 'ĐÃ lộ diện — sẽ nhận vai của người bị treo' : 'nhận vai của người sắp bị treo (1 lần/ván)'}</button>`;
                 if (box._h !== html) { box._h = html; box.innerHTML = html; }
             } catch (e) {}
         }, 500);
@@ -15447,7 +15493,7 @@ document.addEventListener('click', e => {
             mountAssistToggles = function () {
                 _m.apply(this, arguments);
                 let d = document.getElementById('adm-assist'); if (!d || document.getElementById('opt-seerclassic')) return;
-                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-seerclassic"> 🔮 Kết quả Tiên Tri kiểu cũ (nhiều lá bài nhiều màu "A OR B" khi ván có Người Hoá Sói / Người Sói / Pháp Sư Sói / Phe Thứ 3)</label>`);
+                d.insertAdjacentHTML('beforeend', `<label class="art"><input type="checkbox" id="opt-seerclassic"> <i class="fa-solid fa-eye" aria-hidden="true"></i> Kết quả Tiên Tri kiểu cũ (nhiều lá bài nhiều màu "A OR B" khi ván có Người Hoá Sói / Người Sói / Pháp Sư Sói / Phe Thứ 3)</label>`);
                 let c = d.querySelector('#opt-seerclassic'); c.checked = !!gmOpts.seerClassic;
                 c.onchange = () => { gmOpts.seerClassic = c.checked; gmOptsSave();
                     document.querySelectorAll('#night-action-container select.act-soi-sel').forEach(s => { if (s.value) try { onSoiChange(s, true); } catch (e) {} }); };
@@ -15483,6 +15529,7 @@ document.addEventListener('click', e => {
         function applyTextScale() {
             let z = +gmOpts.textScale || 1;
             document.documentElement.style.zoom = z === 1 ? '' : String(z);
+            document.documentElement.style.setProperty('--tz', z);
             document.documentElement.classList.toggle('ts-big', z > 1);
         }
         applyTextScale();
@@ -15582,6 +15629,39 @@ document.addEventListener('click', e => {
         (function () {
             const _rd2 = renderDeck;
             renderDeck = function () { let r = _rd2.apply(this, arguments); try { deckStartSync(); deckFilter(); } catch (e) {} return r; };
+        })();
+
+        // ===== unslop-anything: phần tử bấm được mà không phải <button> -> bàn phím & VoiceOver bấm được =====
+        (function () {
+            const SEL = '.deal-card, .deal-progress, .sf-chip, .wolf-cell, .censor-box, .ol-qr, .custom-del, .sf-x, .dl-back-card';
+            const NAME = { 'ol-qr': 'Phóng to mã QR', 'deal-progress': 'Mở quản lý chia bài', 'dl-back-card': 'Lật lá bài' };
+            function mark() {
+                document.querySelectorAll(SEL).forEach(e => {
+                    if (e.closest('button') || e.getAttribute('role')) return;
+                    e.setAttribute('role', 'button'); if (!e.hasAttribute('tabindex')) e.tabIndex = 0;
+                    let k = Object.keys(NAME).find(c => e.classList.contains(c));
+                    if (k && !e.getAttribute('aria-label')) e.setAttribute('aria-label', NAME[k]);
+                    else if (!e.getAttribute('aria-label') && e.title) e.setAttribute('aria-label', e.title);
+                });
+            }
+            let q = 0; new MutationObserver(() => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; mark(); }); } }).observe(document.body, { childList: true, subtree: true });
+            mark();
+            document.addEventListener('keydown', e => {
+                let t = e.target; if (!(e.key === 'Enter' || e.key === ' ') || !t || !t.getAttribute) return;
+                if (t.getAttribute('role') === 'button' && !/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName)) { e.preventDefault(); t.click(); }
+            });
+        })();
+
+        // ===== unslop-anything: màn đêm không hỏi cùng một câu 2–3 lần =====
+        (function () {
+            function dedupe() {
+                let v = document.getElementById('view-night'); if (!v) return;
+                let act = v.querySelector('.night-act'); if (!act) return;
+                let chips = v.querySelectorAll('.sf-chip'), fx = [...v.querySelectorAll('#night-action-container .fx')].find(e => e.offsetParent && e.textContent.trim());
+                act.classList.toggle('dup-q', chips.length === 1 && !fx);   // 1 ô chọn trên vòng làng đã hỏi đúng câu đó
+            }
+            const _r = renderNightStep;
+            renderNightStep = function () { let res = _r.apply(this, arguments); try { dedupe(); setTimeout(dedupe, 0); setTimeout(dedupe, 300); } catch (e) {} return res; };
         })();
 </script>
 </body>

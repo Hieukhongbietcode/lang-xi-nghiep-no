@@ -601,6 +601,30 @@
     .pfc-i { position:absolute; top:50%; right:6px; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:none; background:rgba(255,255,255,.16); color:#fff; font:italic 800 15px Georgia, serif; cursor:pointer; }
     .pfc-desc { margin:-2px 0 10px; padding:10px 12px; border-radius:12px; background:#0f1626; border:1px solid var(--line); font-size:13.5px; line-height:1.45; color:#cbd5e1; } .pfc-desc b { display:block; color:#fff; margin-bottom:2px; }
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style id="unslop-fixes">
+    /* unslop-anything (2026-12-07): sửa lỗi truy cập, không đổi nhận diện */
+    details.roster > summary, .ch-deck > summary { min-height: 44px; display: flex; align-items: center; }
+    .ch-deck > summary { gap: 4px; }
+    details.roster > summary .list-head { flex: 1; }
+    .lb-pill i { color: #0B1020 !important; }
+    .fa-solid { line-height: 1; }
+    /* cỡ chữ dùng zoom cả trang -> chiều cao theo vh phải chia lại, kẻo hộp thoại tràn khỏi màn hình */
+    .rules-card { max-height: calc(92dvh / var(--tz, 1)) !important; }
+    .dl-front { max-height: calc(78vh / var(--tz, 1)) !important; }
+    .ui-msg { max-height: calc(40dvh / var(--tz, 1)) !important; }
+    .ch-feed { height: min(calc(46vh / var(--tz, 1)), 420px); }
+    body.ingame #chat .ch-feed { height: auto; }
+    .ring { max-width: min(calc(52vh / var(--tz, 1)), 380px) !important; }
+    @media (min-width: 900px) and (orientation: landscape) { body.ingame .ring { max-width: min(calc(62vh / var(--tz, 1)), 560px) !important; } body.ingame #chat { height: calc(100vh / var(--tz, 1) - 56px) !important; } }
+    .sky-t { margin-top: calc(42vh / var(--tz, 1)); }
+    .cm .ct { color: #94A3B8 !important; font-size: 11px !important; }
+    .seat:focus-visible, .pf:focus-visible, .dl-back-card:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 3px; border-radius: 12px; }
+    .ts-row { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #cbd5e1; }
+    .ts-row span { margin-right: auto; }
+    .ts-row button { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #334155; background: #0b1222; color: #e2e8f0; font-weight: 800; font-size: 13px; }
+    .ts-row button[aria-pressed="true"] { background: #5E5CE6; border-color: #5E5CE6; color: #fff; }
+</style>
 </head>
 <body>
 <div id="net"></div>
@@ -609,8 +633,9 @@
 <div id="net-bar" class="net-bar" role="status" aria-live="polite"></div>
 <div id="rules-ov" class="rules-ov hidden" role="dialog" aria-modal="true" aria-labelledby="rules-h">
   <div class="rules-card">
-    <div class="rules-top"><h2 id="rules-h">📖 Luật &amp; vai</h2><button type="button" id="rules-x" class="rules-x" aria-label="Đóng">✕</button></div>
+    <div class="rules-top"><h2 id="rules-h"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Luật &amp; vai</h2><button type="button" id="rules-x" class="rules-x" aria-label="Đóng">✕</button></div>
     <div class="rules-tabs" role="tablist"><button type="button" role="tab" id="rt-roles" aria-selected="true">Vai trong ván</button><button type="button" role="tab" id="rt-rules" aria-selected="false">Luật chơi</button></div>
+    <div class="ts-row" role="group" aria-label="Cỡ chữ"><span>Cỡ chữ</span><button type="button" data-ts="1">Vừa</button><button type="button" data-ts="1.15">Lớn</button><button type="button" data-ts="1.3">Rất lớn</button></div>
     <input id="rules-q" type="search" placeholder="Tìm vai… (gõ không dấu cũng được)" aria-label="Tìm vai" autocomplete="off">
     <div id="rules-body" class="rules-body" tabindex="0" aria-label="Nội dung sổ tay"></div>
   </div>
@@ -625,14 +650,14 @@
 
     <!-- VÀO PHÒNG -->
     <div id="scr-join" class="card hidden">
-        <div class="av-pick"><label class="av-btn" for="in-av" title="Chọn ảnh đại diện"><span id="av-prev" class="av-prev">📷</span><span class="av-cam">✎</span></label>
+        <div class="av-pick"><label class="av-btn" for="in-av" title="Chọn ảnh đại diện"><span id="av-prev" class="av-prev"><i class="fa-solid fa-camera" aria-hidden="true"></i> </span><span class="av-cam">✎</span></label>
             <input id="in-av" type="file" accept="image/*" hidden><div class="av-hint">Chạm để chọn ảnh đại diện<br><small>(không bắt buộc)</small></div></div>
         <div class="field"><label for="in-name">Tên hiển thị</label>
             <input id="in-name" maxlength="20" autocomplete="nickname" placeholder="Tên của bạn"></div>
         <div class="field"><label for="in-code">Mã phòng</label>
             <input id="in-code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="•••••"></div>
         <button id="btn-join" class="btn btn-main">Vào phòng</button>
-        <button id="btn-knock" class="btn btn-main hidden" style="margin-top:10px;background:#b45309">🚪 Xin vào chơi</button>
+        <button id="btn-knock" class="btn btn-main hidden" style="margin-top:10px;background:#b45309"><i class="fa-solid fa-door-open" aria-hidden="true"></i> Xin vào chơi</button>
         <button id="btn-spec" class="btn-link">Chỉ vào xem (khán giả)</button>
         <div id="join-err" class="err"></div>
     </div>
@@ -653,18 +678,18 @@
         <div id="g-end" class="g-end hidden"></div>
         <div id="df-bar" class="df-bar hidden" role="timer" aria-live="off"></div>
         <div id="role-bar" class="rb"></div>
-        <div id="ring-box" class="rg"><div class="rg-head"><span>🏘️ Vòng làng</span><span class="rg-r"><span id="rg-count"></span><button id="rg-mode" class="rg-mode"></button></span></div><div id="ring-hint" class="ring-hint hidden"></div><div id="ring" class="ring"></div><div id="pick-bar" class="pick-bar hidden"></div><div id="hang-bar" class="hang-bar hidden"></div></div>
+        <div id="ring-box" class="rg"><div class="rg-head"><span><i class="fa-solid fa-people-roof" aria-hidden="true"></i> Vòng làng</span><span class="rg-r"><span id="rg-count"></span><button id="rg-mode" class="rg-mode"></button></span></div><div id="ring-hint" class="ring-hint hidden"></div><div id="ring" class="ring"></div><div id="pick-bar" class="pick-bar hidden"></div><div id="hang-bar" class="hang-bar hidden"></div></div>
         <details id="lb-roster" class="roster" open>
             <summary><div class="list-head"><span>Người chơi</span><span id="lb-count"></span></div></summary>
             <div id="lb-list" class="plist"></div>
         </details>
         <div id="chat" class="chat hidden">
-            <div class="ch-head"><b>💬 Chat</b><div id="g-timer" class="g-timer hidden"></div><span id="ch-label"></span></div>
+            <div class="ch-head"><b><i class="fa-solid fa-comments" aria-hidden="true"></i> Chat</b><div id="g-timer" class="g-timer hidden"></div><span id="ch-label"></span></div>
             <div id="vcard" class="vcard hidden" role="region" aria-label="Bỏ phiếu" aria-live="polite"></div>
             <div id="ch-pin" class="ch-pin hidden"></div>
             <div id="ch-ghost" class="ch-ghost hidden"></div>
-            <button type="button" id="rules-btn" class="rules-btn" aria-haspopup="dialog">📖 Luật &amp; vai</button>
-            <details id="ch-deck" class="ch-deck hidden"><summary>📜 Vai trong ván <span id="ch-deck-n"></span></summary><div id="ch-deck-list" class="dk-list"></div></details>
+            <button type="button" id="rules-btn" class="rules-btn" aria-haspopup="dialog"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Luật &amp; vai</button>
+            <details id="ch-deck" class="ch-deck hidden"><summary><i class="fa-solid fa-scroll" aria-hidden="true"></i> Vai trong ván <span id="ch-deck-n"></span></summary><div id="ch-deck-list" class="dk-list"></div></details>
             <div id="ch-tabs" class="ch-tabs"></div>
             <div id="ch-dead" class="ch-dead hidden">💀 Bạn đã chết — tin của bạn chỉ người chết khác và quản trò thấy.</div>
             <div id="ch-feed" class="ch-feed"><div class="ch-empty">Chưa có tin nhắn</div></div>
@@ -672,8 +697,8 @@
             <div id="ch-typing" class="ch-typing"></div>
             <div id="ch-mention" class="ch-mention hidden"></div>
             <div id="ch-emo-pop" class="ch-emo-pop hidden"></div>
-            <div class="ch-row"><input id="ch-in" enterkeyhint="send" maxlength="300" autocomplete="off" placeholder="Chưa tới lượt bạn chat" disabled>
-                <button id="ch-emo" class="ch-emo" aria-label="Chèn emoji" disabled>😊</button><button id="ch-mic" class="vc-mic" type="button" aria-label="Tin nhắn thoại hoặc nói để nhập chữ" aria-haspopup="menu" disabled>🎤</button><button id="ch-send" disabled aria-label="Gửi">➤</button></div>
+            <div class="ch-row"><input id="ch-in" aria-label="Tin nhắn" enterkeyhint="send" maxlength="300" autocomplete="off" placeholder="Chưa tới lượt bạn chat" disabled>
+                <button id="ch-emo" class="ch-emo" aria-label="Chèn emoji" disabled>😊</button><button id="ch-mic" class="vc-mic" type="button" aria-label="Tin nhắn thoại hoặc nói để nhập chữ" aria-haspopup="menu" disabled><i class="fa-solid fa-microphone" aria-hidden="true"></i> </button><button id="ch-send" disabled aria-label="Gửi">➤</button></div>
             <div id="ch-slow" class="ch-slow"></div>
             <div id="ch-err" class="ch-err"></div>
         </div>
@@ -734,7 +759,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', 
 const IDS = qs.get('tab') ? sessionStorage : localStorage; // ?tab=1: mỗi tab là 1 người chơi riêng (dùng để thử)
 const load = () => { try { return JSON.parse(IDS.getItem(STORE) || 'null'); } catch (e) { return null; } };
 const save = v => { try { v ? IDS.setItem(STORE, JSON.stringify(v)) : IDS.removeItem(STORE); } catch (e) {} };
-const COLORS = ['#ef4444','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#6366f1','#a855f7','#ec4899','#84cc16'];
+const COLORS = ['#b91c1c','#c2410c','#a16207','#15803d','#0f766e','#0369a1','#4f46e5','#7e22ce','#be185d','#4d7c0f'];   // đậm hơn: chữ trắng >= 4.9:1
 const AVATARS = {};
 function avatar(name) {
     if (AVATARS[name]) return `<img class="av av-img" src="${AVATARS[name]}" alt="">`;
@@ -863,7 +888,7 @@ function renderRoleBar() {
     const r = card.role;
     el.innerHTML = `<div class="rb-top"><div class="rb-ic" style="${roleShown ? 'border-color:' + (FAC_HEX[r.f] || '') : ''}">${roleShown ? (card.icon ? `<img class="color" src="${esc(card.icon)}" alt="">` : '🃏') : '🂠'}</div>
         <div><div class="rb-k">Vai của ${esc(me.name)}</div><div class="rb-n${roleShown ? '' : ' hid'}">${roleShown ? esc(r.name) : '••••••'}</div></div>
-        <button class="rb-btn" id="rb-btn">${roleShown ? '🙈 Úp bài' : '👁 Hiện'}</button></div>
+        <button class="rb-btn" id="rb-btn">${roleShown ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Úp bài' : '<i class="fa-solid fa-eye" aria-hidden="true"></i> Hiện'}</button></div>
         ${roleShown ? `<div class="rb-autohide" id="rb-autohide"></div><div class="rb-more"><div class="role-info"><div>${esc(r.desc || '')}</div>${(r.mates || []).length ? `<div class="mates">👯 Sinh Đôi của bạn: <b>${r.mates.map(esc).join(', ')}</b></div>` : ''}</div>${(r.wake || r.win) ? `<details class="more-d"><summary>Khi nào thức dậy, thắng khi nào</summary><div class="role-info">${r.wake ? `<div><b>Thức dậy</b>${esc(r.wake)}</div>` : ''}${r.win ? `<div><b>Thắng khi</b>${esc(r.win)}</div>` : ''}</div></details>` : ''}</div>${pack && pack.length ? `<div class="rb-pack">🐺 Bầy Sói: ${pack.map(esc).join(', ')}</div>` : ''}` : ''}`;
     $('rb-btn').onclick = () => { roleShown = !roleShown; renderRoleBar(); rbAutoHide(); };
 }
@@ -911,7 +936,9 @@ function renderRingInner() {
         autoGrid[autoKey] = bad > 0;
         if (bad > 0) return renderRing();
     }
-    box.querySelectorAll('.seat').forEach(el => el.onclick = () => onSeatTap(el.dataset.n));
+    box.querySelectorAll('.seat').forEach(el => { el.onclick = () => onSeatTap(el.dataset.n);
+        el.setAttribute('role', 'button'); el.tabIndex = el.classList.contains('cant') ? -1 : 0;
+        if (el.classList.contains('cant')) el.setAttribute('aria-disabled', 'true'); });
     renderRingMode();
 }
 const viewedKey = id => 'lxn_viewed_' + id;
@@ -965,10 +992,10 @@ function renderCardZone() {
     const seen = isViewed(card.dealId);
     z.className = 'cz' + (seen ? ' done' : '');
     z.innerHTML = prog + (seen
-        ? `<h3>✅ Bạn đã xem vai</h3><p>${phase === 'started' ? 'Ván đã bắt đầu. Bạn có thể xem lại vai bất cứ lúc nào.' : 'Chờ mọi người xem xong, quản trò sẽ bắt đầu Đêm 1.'}</p>
-           <button class="btn btn-ghost" style="margin-top:0" onclick="openCard()">🃏 Xem lại lá bài</button>`
-        : `<h3>🃏 Lá bài của bạn đã tới!</h3><p>Đảm bảo không ai nhìn màn hình của bạn rồi mở bài.</p>
-           <div class="mini-card" onclick="openCard()">?</div><button class="btn btn-main" onclick="openCard()">Mở lá bài</button>`);
+        ? `<h3><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bạn đã xem vai</h3><p>${phase === 'started' ? 'Ván đã bắt đầu. Bạn có thể xem lại vai bất cứ lúc nào.' : 'Chờ mọi người xem xong, quản trò sẽ bắt đầu Đêm 1.'}</p>
+           <button class="btn btn-ghost" style="margin-top:0" onclick="openCard()"><i class="fa-solid fa-clone" aria-hidden="true"></i> Xem lại lá bài</button>`
+        : `<h3><i class="fa-solid fa-clone" aria-hidden="true"></i> Lá bài của bạn đã tới!</h3><p>Đảm bảo không ai nhìn màn hình của bạn rồi mở bài.</p>
+           <div class="mini-card" onclick="openCard()" aria-hidden="true">?</div><button class="btn btn-main" onclick="openCard()">Mở lá bài</button>`);
 }
 function openCard() {
     if (!card) return;
@@ -1017,6 +1044,7 @@ function closeCard(instant) {
 }
 
 // ---------------- Chat (Giai đoạn 3 — bản 2) ----------------
+const CH_FA = { public: 'comments', dm: 'envelope', wolves: 'paw', couple: 'heart', dead: 'ghost', muted: 'comment-slash' };
 const CH = { public: { ic: '💬', name: 'Làng' }, dm: { ic: '✉️', name: 'Quản trò' }, wolves: { ic: '🐺', name: 'Sói' }, couple: { ic: '💞', name: 'Cặp Đôi' }, dead: { ic: '👻', name: 'Người chết' }, muted: { ic: '🤐', name: 'Bị cấm nói' } };
 const TAB_ORDER = ['public', 'dm', 'wolves', 'couple', 'dead', 'muted'];
 const EMO_REACT = ['👍', '❤️', '👎', '🤔', '😂', '😭', '😠'];
@@ -1111,7 +1139,7 @@ function renderChat() {
     // tab
     const tabs = tabsShown(); if (!tabs.includes(tab)) tab = 'public';
     unread[tab] = 0;
-    $('ch-tabs').innerHTML = tabs.map(c => `<button class="ch-tab${c === tab ? ' on' : ''}${can[c] ? ' live' : ''}" data-c="${c}">${CH[c].ic} ${CH[c].name}${unread[c] ? `<span class="ub">${unread[c]}</span>` : ''}</button>`).join('');
+    $('ch-tabs').innerHTML = tabs.map(c => `<button class="ch-tab${c === tab ? ' on' : ''}${can[c] ? ' live' : ''}" data-c="${c}"><i class="fa-solid fa-${CH_FA[c] || 'comment'}" aria-hidden="true"></i> ${CH[c].name}${unread[c] ? `<span class="ub">${unread[c]}</span>` : ''}</button>`).join('');
     $('ch-tabs').querySelectorAll('.ch-tab').forEach(b => b.onclick = () => { tab = b.dataset.c; reactOpen = null; renderChat(); });
     $('ch-dead').classList.toggle('hidden', !(can.dead && tab === 'dead'));
     $('ch-dead').textContent = me.spec ? '👀 Bạn là khán giả — tin của bạn chỉ người chết, khán giả khác và quản trò thấy.' : '💀 Phòng này có người chết, khán giả và quản trò.';
@@ -1263,7 +1291,7 @@ function renderRingMode() {
     const hint = $('ring-hint'); if (!hint) return;
     const turn = myTurnCh();
     if (canVote()) hint.innerHTML = myVote ? `🤫 Bạn đã chọn <b>${esc(myVote)}</b> (bí mật) — chạm lại để bỏ chọn` : '🤫 Bí mật: chạm vào người bạn muốn đưa lên giàn (hoặc không chọn ai)';
-    else if (fieldsMsg && fieldsMsg.fields.length) { const f = curField(); hint.innerHTML = f ? `👉 ${esc(f.label)}` : ''; }
+    else if (fieldsMsg && fieldsMsg.fields.filter(x => !x.kind).length > 1) { const f = curField(); hint.innerHTML = f ? `👉 ${esc(f.label)}` : ''; }   // 1 ô chọn: ô chọn bên dưới đã hỏi rồi, không lặp
     else hint.innerHTML = '';
     hint.classList.toggle('hidden', !hint.innerHTML);
     $('ring').classList.toggle('pickable', !!(canVote() || (fieldsMsg && fieldsMsg.fields.length)));
@@ -1298,7 +1326,7 @@ function renderEnd() {
     el.classList.remove('hidden');
     const grp = { wolf: [], villager: [], independent: [] }; endInfo.roles.forEach(r => (grp[r.f] || grp.villager).push(r));
     const col = { villager: '#4ade80', wolf: '#f87171', independent: '#facc15' }, nm = { villager: '🛡️ Phe Dân Làng', wolf: '🐺 Phe Sói', independent: '⭐ Phe Thứ 3' };
-    el.innerHTML = `<div class="ge-title">🏆 ${esc(endInfo.result)}</div>` + (endPdf ? `<button type="button" class="ge-pdf" onclick="downloadEndPdf()">📄 Tải PDF ván đấu <small>${endPdf.kb || ''} KB</small></button>` : `<div class="ge-pdf wait">📄 Quản trò đang tạo file PDF…</div>`) + ['wolf', 'villager', 'independent'].filter(k => grp[k].length).map(k =>
+    el.innerHTML = `<div class="ge-title">🏆 ${esc(endInfo.result)}</div>` + (endPdf ? `<button type="button" class="ge-pdf" onclick="downloadEndPdf()"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Tải PDF ván đấu <small>${endPdf.kb || ''} KB</small></button>` : `<div class="ge-pdf wait">📄 Quản trò đang tạo file PDF…</div>`) + ['wolf', 'villager', 'independent'].filter(k => grp[k].length).map(k =>
         `<div class="ge-grp"><div class="ge-h" style="color:${col[k]}">${nm[k]}</div>${grp[k].map(r => `<div class="ge-r${r.a ? '' : ' dead'}${me && r.n === me.name ? ' me' : ''}">${avatar(r.n)}<b>${esc(r.n)}</b><span style="color:${col[k]}">${esc(r.r)}</span>${r.a ? '' : '💀'}</div>`).join('')}</div>`).join('');
 }
 function renderTimer() {
@@ -1353,8 +1381,8 @@ function renderHangBar() {
         el.classList.remove('hidden'); const a = dflow.accused[0], mine = hangMine[a];
         el.innerHTML = a === me.name ? '<div class="hb-q">Bạn đang bị lên giàn — bạn không bỏ phiếu cho chính mình.</div>' : !(dflow.voters || []).includes(me.name) ? '<div class="hb-q">Bạn không được bỏ phiếu hôm nay.</div>'
             : `<div class="hb"><div class="hb-q">Quyết định <b>${esc(a)}</b> sống hay chết?</div><div class="hb-btns">
-                <button type="button" class="hb-n${mine === 'live' ? ' on' : ''}" aria-pressed="${mine === 'live'}" onclick="liveVote('live')">👍 sống</button>
-                <button type="button" class="hb-y${mine === 'die' ? ' on' : ''}" aria-pressed="${mine === 'die'}" onclick="liveVote('die')">👎 chết</button></div></div>
+                <button type="button" class="hb-n${mine === 'live' ? ' on' : ''}" aria-pressed="${mine === 'live'}" onclick="liveVote('live')"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> sống</button>
+                <button type="button" class="hb-y${mine === 'die' ? ' on' : ''}" aria-pressed="${mine === 'die'}" onclick="liveVote('die')"><i class="fa-solid fa-thumbs-down" aria-hidden="true"></i> chết</button></div></div>
                <div class="hb-note">Phiếu của bạn được giữ bí mật tới khi hết giờ. Không chọn = 👍 sống. Đổi ý được tới khi hết giờ.</div>`;
         return;
     }
@@ -1424,20 +1452,21 @@ function renderPickBar() {
     el.innerHTML = (turnUntil ? `<div id="pf-timer" class="pf-timer" role="timer" aria-live="off"></div>` : '') + (fieldsMsg.notes || []).map(t => `<div class="pf-note">${esc(t)}</div>`).join('') + fieldsMsg.fields.map(f => {
         if (f.kind === 'choice') { if (!choiceV && f.values && f.values[0]) choiceV = f.values[0];
             return `<div class="pf on" style="--fc:${f.color}"><span class="pf-l">🃏 ${esc(f.label)}</span></div><div class="pf-choice" role="group" aria-label="${esc(f.label)}">${(f.options || []).map((o, k) => `<div class="pfc-w"><button type="button" class="pfc${choiceV === o.v ? ' on' : ''}" aria-pressed="${choiceV === o.v}" data-v="${esc(o.v)}">${esc(o.t)}</button>${o.d ? `<button type="button" class="pfc-i" data-k="${k}" aria-label="Mô tả ${esc(o.n || o.t)}">i</button>` : ''}</div>`).join('')}</div><div class="pfc-desc" id="pfc-desc" hidden></div>`; }
-        if (f.kind === 'letter') return `<div class="pf on" style="--fc:${f.color}"><span class="pf-l">👻 ${esc(f.label)}</span><input id="pf-letter" class="pf-letter" maxlength="2" value="${esc(letter)}" placeholder="?" autocomplete="off" autocapitalize="characters"></div>`;
+        if (f.kind === 'letter') return `<div class="pf on" style="--fc:${f.color}"><span class="pf-l">👻 ${esc(f.label)}</span><input id="pf-letter" aria-label="${esc(f.label)}" class="pf-letter" maxlength="2" value="${esc(letter)}" placeholder="?" autocomplete="off" autocapitalize="characters"></div>`;
         if (f.kind === 'vamp') return `<div class="pf on" style="--fc:${f.color}"><span class="pf-l">🦇 Hỏi ${f.n} người bắt đầu từ ${esc(f.anchor)} (ngồi đối diện bạn)</span></div>
-            <div class="pf-dir"><button class="pfd${vampDir === 1 ? ' on' : ''}" data-d="1">⬅️ Sang TRÁI</button><button class="pfd${vampDir === -1 ? ' on' : ''}" data-d="-1">Sang PHẢI ➡️</button></div>`;
+            <div class="pf-dir"><button class="pfd${vampDir === 1 ? ' on' : ''}" data-d="1"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sang TRÁI</button><button class="pfd${vampDir === -1 ? ' on' : ''}" data-d="-1">Sang PHẢI ➡️</button></div>`;
         const v = picks[f.fi] || [];
         return `<div class="pf${f.fi === activeFi ? ' on' : ''}" data-fi="${f.fi}" style="--fc:${f.color}"><span class="pf-l">${esc(f.label)}${f.n > 1 ? ` (${v.length}/${f.n})` : ''}</span>
-            <span class="pf-v">${v.length ? v.map(esc).join(', ') : (f.optional ? 'Không dùng' : 'Chạm vòng làng để chọn')}</span>${f.optional && v.length ? `<button class="pf-x" data-fi="${f.fi}">✕</button>` : ''}</div>`;
-    }).join('') + `<button class="btn btn-main pf-ok" id="pf-ok" ${fieldsReady() && !sentNow ? '' : 'disabled'}>${sentNow ? '✅ Đã gửi — chạm để đổi lựa chọn' : fieldsMsg.ch === 'wolves' ? '🐺 Xác nhận đề xuất' : '✅ Xác nhận'}</button>`;
+            <span class="pf-v">${v.length ? v.map(esc).join(', ') : (f.optional ? 'Không dùng' : 'Chạm vòng làng để chọn')}</span>${f.optional && v.length ? `<button class="pf-x" data-fi="${f.fi}" aria-label="Bỏ chọn">✕</button>` : ''}</div>`;
+    }).join('') + `<button class="btn btn-main pf-ok" id="pf-ok" ${fieldsReady() && !sentNow ? '' : 'disabled'}>${sentNow ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã gửi — chạm để đổi lựa chọn' : fieldsMsg.ch === 'wolves' ? '<i class="fa-solid fa-paw" aria-hidden="true"></i> Xác nhận đề xuất' : '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Xác nhận'}</button>`;
+    el.querySelectorAll('.pf[data-fi]').forEach(r => { r.setAttribute('role', 'button'); r.tabIndex = 0; });
     el.querySelectorAll('.pf').forEach(r => r.onclick = e => { if (e.target.closest('.pf-x')) return; activeFi = +r.dataset.fi; renderPickBar(); renderRing(); });
     el.querySelectorAll('.pf-x').forEach(b => b.onclick = () => { picks[+b.dataset.fi] = []; renderPickBar(); renderRing(); });
     $('pf-ok').onclick = pickConfirm;
     el.querySelectorAll('.pfc').forEach(b => b.onclick = () => { choiceV = b.dataset.v; renderPickBar(); });
     el.querySelectorAll('.pfc-i').forEach(b => b.onclick = () => { const f = fieldsMsg.fields.find(x => x.kind === 'choice'), o = f && f.options[+b.dataset.k], d = $('pfc-desc'); if (!o || !d) return;
         const same = !d.hidden && d.dataset.k === b.dataset.k; d.hidden = same; d.dataset.k = b.dataset.k; d.innerHTML = `<b>${esc(o.n || o.t)}</b>${esc(o.d)}`; });
-    const li = $('pf-letter'); if (li) li.oninput = () => { letter = li.value.toUpperCase().replace(/\s/g, '').slice(-1); li.value = letter; const b = $('pf-ok'); const sent = pickSent && pickSent === curFieldsJson(); b.disabled = !fieldsReady() || sent; b.textContent = sent ? '✅ Đã gửi — chạm để đổi lựa chọn' : '✅ Xác nhận'; };
+    const li = $('pf-letter'); if (li) li.oninput = () => { letter = li.value.toUpperCase().replace(/\s/g, '').slice(-1); li.value = letter; const b = $('pf-ok'); const sent = pickSent && pickSent === curFieldsJson(); b.disabled = !fieldsReady() || sent; b.innerHTML = sent ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Đã gửi — chạm để đổi lựa chọn' : '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Xác nhận'; };
     el.querySelectorAll('.pfd').forEach(b => b.onclick = () => { vampDir = +b.dataset.d; renderPickBar(); renderRing(); });
 }
 // Mũi tên trên vòng làng (từ ghế của mình / của các Sói khác tới mục tiêu)
@@ -1527,8 +1556,8 @@ function vcCloseSheet() { const s = document.getElementById('vc-sheet'); if (s) 
 function vcOpenSheet(btn, o) {
     vcCloseSheet(); if (o.disabled && o.disabled()) return;
     const s = document.createElement('div'); s.id = 'vc-sheet'; s.className = 'vc-sheet'; s.setAttribute('role', 'menu');
-    s.innerHTML = `<button type="button" role="menuitem" class="vc-opt" data-k="rec" ${VC.rec ? '' : 'disabled'}><b>🎙️ Gửi tin nhắn thoại</b><small>${VC.rec ? 'Tối đa 30 giây' : 'Máy/trình duyệt này không ghi âm được'}</small></button>
-        <button type="button" role="menuitem" class="vc-opt" data-k="stt" ${VC.stt ? '' : 'disabled'}><b>📝 Nói để nhập chữ</b><small>${VC.stt ? 'Nói tiếng Việt, chữ hiện vào ô nhập để bạn sửa rồi gửi' : 'Trình duyệt này chưa hỗ trợ (thử Chrome hoặc Safari)'}</small></button>`;
+    s.innerHTML = `<button type="button" role="menuitem" class="vc-opt" data-k="rec" ${VC.rec ? '' : 'disabled'}><b><i class="fa-solid fa-microphone" aria-hidden="true"></i> Gửi tin nhắn thoại</b><small>${VC.rec ? 'Tối đa 30 giây' : 'Máy/trình duyệt này không ghi âm được'}</small></button>
+        <button type="button" role="menuitem" class="vc-opt" data-k="stt" ${VC.stt ? '' : 'disabled'}><b><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Nói để nhập chữ</b><small>${VC.stt ? 'Nói tiếng Việt, chữ hiện vào ô nhập để bạn sửa rồi gửi' : 'Trình duyệt này chưa hỗ trợ (thử Chrome hoặc Safari)'}</small></button>`;
     document.body.appendChild(s);
     const b = btn.getBoundingClientRect(), W = Math.min(300, innerWidth - 16), left = Math.min(Math.max(8, b.right - W), innerWidth - W - 8);
     s.style.left = left + 'px'; s.style.bottom = (innerHeight - b.top + 8) + 'px'; s.style.width = W + 'px';
@@ -1602,13 +1631,13 @@ addEventListener('unhandledrejection', e => reportBug('Promise: ' + ((e.reason &
 // ---------------- Sổ tay luật & tra cứu vai ----------------
 const foldVi = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 const RULES_HTML = `
-<h3>🎯 Mục tiêu</h3><p><b>Phe Dân Làng</b> thắng khi toàn bộ Sói đã chết. <b>Phe Sói</b> thắng khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại. <b>Phe Thứ 3</b> có điều kiện thắng riêng (xem ở từng vai).</p>
-<h3>🌙 Ban đêm</h3><p>Mọi người "nhắm mắt". Quản trò gọi lần lượt từng vai. Tới lượt bạn thì điện thoại kêu <b>Ting</b>, hiện ô chọn dưới vòng làng và đồng hồ đếm ngược: chạm người trên vòng làng rồi bấm <b>Xác nhận</b>. Bầy Sói cùng chọn một mục tiêu — thấy mũi tên đề xuất của nhau. Vai soi nhận kết quả dạng lá ❓ trong tab Quản trò.</p>
-<h3>🌅 Trời sáng</h3><p>Quản trò công bố ai đã chết — không nói nguyên nhân, không lộ vai. Người chết chuyển sang phòng 👻 Người chết (cùng khán giả và quản trò), không được nói ở kênh Làng nữa.</p>
-<h3>☀️ Ban ngày</h3><p>1. <b>Thảo luận</b> 2 phút 30 giây ở kênh Làng.<br>2. <b>Đề cử bí mật</b> 15 giây: chạm người bạn muốn đưa lên giàn (có thể không chọn ai).<br>3. <b>Công bố</b> 15 giây: ai chỉ ai. Người nhiều phiếu nhất lên giàn; hoà thì cả 2–3 người cùng lên.<br>4. <b>Biện minh</b> 30 giây mỗi người — mọi người đều chat được.<br>5. <b>Bỏ phiếu</b> 15 giây: "Treo cổ" hay "Không treo cổ". Không bấm = Không treo cổ. Người bị đề cử không bỏ phiếu cho chính mình.<br>6. <b>Quản trò</b> xem kết quả và quyết định.</p>
-<h3>🤐 Bị cấm nói</h3><p>Người bị <b>cấm túc</b>, <b>phù phép</b> hoặc <b>mất não</b> trong ngày không được nói ở kênh Làng và không được đề cử / bỏ phiếu — chỉ nhắn được ở tab 🤐 (quản trò và người chết đọc). Người bị cấm túc còn không thể bị treo cổ hôm đó.</p>
-<h3>💬 Các kênh chat</h3><p><b>Làng</b>: lúc thảo luận và biện minh. <b>✉️ Quản trò</b>: nhắn riêng quản trò lúc nào cũng được. <b>🐺 Sói</b>: khi bầy Sói thức. <b>💞 Cặp Đôi</b>: khi Cặp Đôi thức. <b>👻 Người chết</b>: người chết + khán giả + quản trò.</p>
-<h3>🏁 Hết ván</h3><p>Mọi người thấy phe thắng và vai của tất cả. Bấm <b>📄 Tải PDF ván đấu</b> để xem lại toàn bộ diễn biến.</p>`;
+<h3><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Mục tiêu</h3><p><b>Phe Dân Làng</b> thắng khi toàn bộ Sói đã chết. <b>Phe Sói</b> thắng khi số Sói còn sống bằng hoặc nhiều hơn số người còn lại. <b>Phe Thứ 3</b> có điều kiện thắng riêng (xem ở từng vai).</p>
+<h3><i class="fa-solid fa-moon" aria-hidden="true"></i> Ban đêm</h3><p>Mọi người "nhắm mắt". Quản trò gọi lần lượt từng vai. Tới lượt bạn thì điện thoại kêu <b>Ting</b>, hiện ô chọn dưới vòng làng và đồng hồ đếm ngược: chạm người trên vòng làng rồi bấm <b>Xác nhận</b>. Bầy Sói cùng chọn một mục tiêu — thấy mũi tên đề xuất của nhau. Vai soi nhận kết quả dạng lá ❓ trong tab Quản trò.</p>
+<h3><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Trời sáng</h3><p>Quản trò công bố ai đã chết — không nói nguyên nhân, không lộ vai. Người chết chuyển sang phòng 👻 Người chết (cùng khán giả và quản trò), không được nói ở kênh Làng nữa.</p>
+<h3><i class="fa-solid fa-sun" aria-hidden="true"></i> Ban ngày</h3><p>1. <b>Thảo luận</b> 2 phút 30 giây ở kênh Làng.<br>2. <b>Đề cử bí mật</b> 15 giây: chạm người bạn muốn đưa lên giàn (có thể không chọn ai).<br>3. <b>Công bố</b> 15 giây: ai chỉ ai. Người nhiều phiếu nhất lên giàn; hoà thì cả 2–3 người cùng lên.<br>4. <b>Biện minh</b> 30 giây mỗi người — mọi người đều chat được.<br>5. <b>Bỏ phiếu</b> 15 giây: "Treo cổ" hay "Không treo cổ". Không bấm = Không treo cổ. Người bị đề cử không bỏ phiếu cho chính mình.<br>6. <b>Quản trò</b> xem kết quả và quyết định.</p>
+<h3><i class="fa-solid fa-comment-slash" aria-hidden="true"></i> Bị cấm nói</h3><p>Người bị <b>cấm túc</b>, <b>phù phép</b> hoặc <b>mất não</b> trong ngày không được nói ở kênh Làng và không được đề cử / bỏ phiếu — chỉ nhắn được ở tab 🤐 (quản trò và người chết đọc). Người bị cấm túc còn không thể bị treo cổ hôm đó.</p>
+<h3><i class="fa-solid fa-comments" aria-hidden="true"></i> Các kênh chat</h3><p><b>Làng</b>: lúc thảo luận và biện minh. <b>✉️ Quản trò</b>: nhắn riêng quản trò lúc nào cũng được. <b>🐺 Sói</b>: khi bầy Sói thức. <b>💞 Cặp Đôi</b>: khi Cặp Đôi thức. <b>👻 Người chết</b>: người chết + khán giả + quản trò.</p>
+<h3><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> Hết ván</h3><p>Mọi người thấy phe thắng và vai của tất cả. Bấm <b>📄 Tải PDF ván đấu</b> để xem lại toàn bộ diễn biến.</p>`;
 let rulesTab = 'roles';
 function renderRules() {
     const body = $('rules-body'), q = foldVi($('rules-q').value.trim());
@@ -1654,15 +1683,15 @@ function renderVoteCard() {
         else html += `<div class="vc-q">Chọn người bạn muốn đưa lên giàn (hoặc chạm trên vòng làng):</div>
             <div class="vc-chips">${vcAlive().filter(n => n !== me.name).map(n => `<button type="button" class="vc-chip${myVote === n ? ' on' : ''}" aria-pressed="${myVote === n}" onclick="nomPick(this.dataset.n)" data-n="${esc(n)}">${esc(n)}</button>`).join('')}
             <button type="button" class="vc-chip none${!myVote ? ' on' : ''}" aria-pressed="${!myVote}" onclick="if(myVote) nomPick(myVote)">Không đề cử ai</button></div>
-            <button type="button" class="vc-ok" onclick="nomConfirm()">✅ Xác nhận${myVote ? ': ' + esc(myVote) : ' (không đề cử)'}</button>`;
+            <button type="button" class="vc-ok" onclick="nomConfirm()"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Xác nhận${myVote ? ': ' + esc(myVote) : ' (không đề cử)'}</button>`;
     } else {
         const a = dflow.accused[0], mine = hangMine[a];
         html = `<div class="vc-h">⚖️ Bỏ phiếu bí mật <b class="vc-t">${left}s</b></div>`;
         if (a === me.name) html += `<div class="vc-q">Bạn đang bị lên giàn — bạn không bỏ phiếu cho chính mình.</div>`;
         else if (!canV) html += `<div class="vc-q">Bạn không được bỏ phiếu hôm nay.</div>`;
         else html += `<div class="vc-q">Quyết định <b>${esc(a)}</b> sống hay chết?</div><div class="vc-2">
-            <button type="button" class="vc-live${mine === 'live' ? ' on' : ''}" aria-pressed="${mine === 'live'}" onclick="liveVote('live')">👍 sống</button>
-            <button type="button" class="vc-die${mine === 'die' ? ' on' : ''}" aria-pressed="${mine === 'die'}" onclick="liveVote('die')">👎 chết</button></div>
+            <button type="button" class="vc-live${mine === 'live' ? ' on' : ''}" aria-pressed="${mine === 'live'}" onclick="liveVote('live')"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> sống</button>
+            <button type="button" class="vc-die${mine === 'die' ? ' on' : ''}" aria-pressed="${mine === 'die'}" onclick="liveVote('die')"><i class="fa-solid fa-thumbs-down" aria-hidden="true"></i> chết</button></div>
             <div class="vc-note">Bí mật tới khi hết giờ. Không chọn = 👍 sống. Đổi ý được tới khi hết giờ.</div>`;
     }
     if (el._h !== html) { el._h = html; el.innerHTML = html; }
@@ -1714,7 +1743,7 @@ function openRev() {
     if (!revealData) return;
     let ov = $('rev-ov');
     if (!ov) { ov = document.createElement('div'); ov.id = 'rev-ov'; ov.className = 'rules-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'rev-h');
-        ov.innerHTML = `<div class="rules-card"><div class="rules-top"><h2 id="rev-h">📜 Vai &amp; nhật ký</h2><button type="button" class="rules-x" aria-label="Đóng" onclick="closeRev()">✕</button></div>
+        ov.innerHTML = `<div class="rules-card"><div class="rules-top"><h2 id="rev-h"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Vai &amp; nhật ký</h2><button type="button" class="rules-x" aria-label="Đóng" onclick="closeRev()">✕</button></div>
             <div class="rules-tabs" role="tablist"><button type="button" role="tab" id="rv-roles" onclick="revTab='roles';renderRev()">Vai mọi người</button><button type="button" role="tab" id="rv-log" onclick="revTab='log';renderRev()">Nhật ký</button><button type="button" role="tab" id="rv-night" onclick="revTab='night';renderRev()">Đêm nay</button></div>
             <div id="rev-body" class="rules-body" tabindex="0"></div></div>`;
         ov.onclick = e => { if (e.target === ov) closeRev(); }; ov.addEventListener('keydown', e => { if (e.key === 'Escape') closeRev(); });
@@ -1725,7 +1754,7 @@ function closeRev() { const ov = $('rev-ov'); if (!ov) return; ov.classList.remo
 function renderRev() {
     const body = $('rev-body'); if (!body || !revealData) return;
     $('rv-roles').setAttribute('aria-selected', revTab === 'roles'); $('rv-log').setAttribute('aria-selected', revTab === 'log'); if ($('rv-night')) $('rv-night').setAttribute('aria-selected', revTab === 'night');
-    if (revTab === 'night') { const n = revealData.night; body.innerHTML = n && n.items.length ? `<h3>🌙 Đêm ${n.day}</h3>` + n.items.map(x => `<div class="rv-log"><p style="margin:0">${feedLine(x)}</p>${x.act ? `<p>${esc(x.act)}</p>` : ''}</div>`).join('') : '<p class="rules-empty">Phần này cập nhật trực tiếp trong lúc ban đêm.</p>'; return; }
+    if (revTab === 'night') { const n = revealData.night; body.innerHTML = n && n.items.length ? `<h3><i class="fa-solid fa-moon" aria-hidden="true"></i> Đêm ${n.day}</h3>` + n.items.map(x => `<div class="rv-log"><p style="margin:0">${feedLine(x)}</p>${x.act ? `<p>${esc(x.act)}</p>` : ''}</div>`).join('') : '<p class="rules-empty">Phần này cập nhật trực tiếp trong lúc ban đêm.</p>'; return; }
     const col = { villager: '#30D158', wolf: '#FF453A', independent: '#FFD60A' }, fac = { wolf: 'Phe Sói', villager: 'Phe Dân Làng', independent: 'Phe Thứ 3' };
     if (revTab === 'roles') {
         body.innerHTML = ['wolf', 'villager', 'independent'].map(f => { const L = revealData.roles.filter(r => (r.f || 'villager') === f); if (!L.length) return '';
@@ -1738,7 +1767,7 @@ function renderRev() {
 setInterval(() => {
     const g = document.querySelector('.ghost-bar'); if (!g) return;
     let btn = g.querySelector('.rev-btn');
-    if (revealData && !btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rev-btn'; btn.textContent = '📜 Vai & nhật ký'; btn.onclick = openRev; g.appendChild(btn); }
+    if (revealData && !btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rev-btn'; btn.innerHTML = '<i class="fa-solid fa-scroll" aria-hidden="true"></i> Vai & nhật ký'; btn.onclick = openRev; g.appendChild(btn); }
     if (!revealData && btn) btn.remove();
     if (!revealData) closeRev();
 }, 500);
@@ -1766,7 +1795,7 @@ function renderDeadBars() {
     if (g) {
         const cause = revealData && revealData.me && revealData.me.cause, nf = revealData && revealData.night && revealData.night.items, last = nf && nf.length ? nf[nf.length - 1] : null;
         const html = `<b>👻 Linh hồn — bạn đã tử vong</b>${cause ? `<div class="gb-cause">💀 ${esc(cause)}</div>` : ''}Hãy im lặng ngoài đời. Bạn vẫn xem được làng và chat trong phòng Người chết.
-            ${facSummary() ? `<div class="gb-sum">${facSummary()}</div>` : ''}${last ? `<div class="gb-feed">🌙 ${feedLine(last)}</div>` : ''}${predictHtml()}${revealData ? '<button type="button" class="rev-btn" onclick="openRev()">📜 Vai & nhật ký</button>' : ''}`;
+            ${facSummary() ? `<div class="gb-sum">${facSummary()}</div>` : ''}${last ? `<div class="gb-feed">🌙 ${feedLine(last)}</div>` : ''}${predictHtml()}${revealData ? '<button type="button" class="rev-btn" onclick="openRev()"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Vai & nhật ký</button>' : ''}`;
         if (g._h !== html) { g._h = html; g.innerHTML = html; }
     }
     // thanh Con Ma (đã chết nhưng vẫn chơi)
@@ -1779,7 +1808,7 @@ function renderDeadBars() {
     const showSB = !!me.spec && !over && (inGame || document.body.classList.contains('spectator'));   // trang khán giả có chế độ riêng
     if (showSB && !sb) { sb = document.createElement('div'); sb.id = 'spec-bar'; sb.className = 'ghost-bar sp-bar'; const anchor = $('ring-box') || $('g-status'); if (anchor) anchor.insertAdjacentElement('beforebegin', sb); }
     if (sb) { sb.style.display = showSB ? 'block' : 'none';
-        if (showSB) { const html = `<b>👀 Bạn đang xem với tư cách khán giả</b>${facSummary() ? `<div class="gb-sum">${facSummary()}</div>` : ''}${predictHtml()}${revealData ? '<button type="button" class="rev-btn" onclick="openRev()">📜 Vai & nhật ký</button>' : ''}`; if (sb._h !== html) { sb._h = html; sb.innerHTML = html; } } }
+        if (showSB) { const html = `<b>👀 Bạn đang xem với tư cách khán giả</b>${facSummary() ? `<div class="gb-sum">${facSummary()}</div>` : ''}${predictHtml()}${revealData ? '<button type="button" class="rev-btn" onclick="openRev()"><i class="fa-solid fa-scroll" aria-hidden="true"></i> Vai & nhật ký</button>' : ''}`; if (sb._h !== html) { sb._h = html; sb.innerHTML = html; } } }
     // lý do chết trên màn "Bạn đã chết"
     const dov = document.querySelector('.death-ov'), cause = revealData && revealData.me && revealData.me.cause;
     if (dov && cause && !dov.querySelector('.do-cause')) dov.insertAdjacentHTML('beforeend', `<div class="do-cause">${esc(cause)}</div>`);
@@ -1869,7 +1898,7 @@ $('btn-wait-cancel').onclick = () => { me = null; save(null); showJoin(''); };
 const PROFILE = 'lxn_profile_v1';
 let myAvatar = (() => { try { return (JSON.parse(IDS.getItem(PROFILE) || localStorage.getItem(PROFILE) || '{}').avatar) || ''; } catch (e) { return ''; } })();
 function saveProfile(name) { try { const v = JSON.stringify({ name: name || $('in-name').value.trim(), avatar: myAvatar }); IDS.setItem(PROFILE, v); if (IDS !== localStorage) {} else localStorage.setItem(PROFILE, v); } catch (e) {} }
-function paintAvPrev() { $('av-prev').innerHTML = myAvatar ? `<img src="${myAvatar}" alt="">` : '📷'; }
+function paintAvPrev() { $('av-prev').innerHTML = myAvatar ? `<img src="${myAvatar}" alt="">` : '<i class="fa-solid fa-camera" aria-hidden="true"></i>'; }
 // cắt vuông giữa ảnh, thu nhỏ 128px -> vài KB
 function shrinkImage(file) {
     return new Promise((res, rej) => {
@@ -1926,6 +1955,22 @@ if (me && me.token && (!roomQ || roomQ === me.code)) {
     document.addEventListener('focusout', () => { if (window.visualViewport && visualViewport.scale > 1.01 && m) { m.setAttribute('content', VP + ', width=device-width'); setTimeout(() => m.setAttribute('content', VP), 60); } }, true);
 })();
 
+
+// ===== unslop-anything: cỡ chữ (vì không cho zoom) + lá bài "chạm để lật" bấm được bằng bàn phím =====
+(function () {
+    const KEY = 'lxn_pl_textscale';
+    function apply(v) { v = +v || 1; document.documentElement.style.zoom = v === 1 ? '' : v; document.documentElement.style.setProperty('--tz', v);
+        document.querySelectorAll('.ts-row button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ts === v))); }
+    let v = 1; try { v = +localStorage.getItem(KEY) || 1; } catch (e) {}
+    apply(v);
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.ts-row button'); if (!b) return;
+        try { localStorage.setItem(KEY, b.dataset.ts); } catch (x) {} apply(b.dataset.ts); });
+    function mark() { document.querySelectorAll('.dl-back-card:not([role])').forEach(c => { c.setAttribute('role', 'button'); c.tabIndex = 0; c.setAttribute('aria-label', 'Lật lá bài'); }); }
+    let q = 0; new MutationObserver(() => { if (!q) { q = 1; requestAnimationFrame(() => { q = 0; mark(); }); } }).observe(document.body, { childList: true, subtree: true });
+    mark();
+    document.addEventListener('keydown', e => { const t = e.target; if (!(e.key === 'Enter' || e.key === ' ') || !t || !t.getAttribute) return;
+        if (t.getAttribute('role') === 'button' && !/^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(t.tagName)) { e.preventDefault(); t.click(); } });
+})();
 </script>
 </body>
 </html>
